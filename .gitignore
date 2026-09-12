@@ -26,3 +26,4 @@ pnpm-debug.log*
 # Browser verification artifacts
 test-results/
 playwright-report/
+.vercel
