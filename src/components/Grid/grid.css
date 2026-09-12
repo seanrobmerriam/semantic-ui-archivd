@@ -1,0 +1,6 @@
+@import "semantic-ui-css/components/grid.css";
+
+/* Base */
+.ui.grid {
+  font-family: var(--asu-font-family);
+}

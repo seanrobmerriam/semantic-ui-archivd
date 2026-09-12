@@ -1,0 +1,22 @@
+---
+import Container from '../../components/Container/Container.astro';
+import ReactExamples from '../../components/Container/Container.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Container checks</title></head>
+  <body>
+    <main>
+      <h1>Container</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Container data-example="default" class="asu-check-example" text>Readable content</Container>
+        <Container fluid textAlign="right" data-example="fluid">Fluid content</Container>
+        <Container textAlign="center">Centered content</Container>
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

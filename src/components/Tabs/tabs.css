@@ -1,0 +1,31 @@
+@import "semantic-ui-css/components/menu.css";
+@import "semantic-ui-css/components/segment.css";
+asu-tabs {
+  display: block;
+}
+.asu-tabs > .menu {
+  overflow-x: auto;
+}
+.asu-tabs > .menu > button.item {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.asu-tabs > .menu > button.item:disabled {
+  color: var(--asu-color-text-muted);
+  cursor: default;
+}
+.asu-tabs [role="tab"]:focus-visible,
+.asu-tabs [role="tabpanel"]:focus-visible {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: calc(-1 * var(--asu-focus-ring-width));
+}
+.asu-tabs > [hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asu-tabs * {
+    transition: none !important;
+  }
+}

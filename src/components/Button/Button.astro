@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-import { isExternalUrl } from '../lib/utils';
+import { isExternalUrl } from '@/lib/utils';
 
 import {
   buttonVariants,
@@ -12,18 +12,18 @@ import {
 import '../../styles/semantic.css';
 import './button.css';
 
-interface Props extends HTMLAttributes<'button'> {
+type CommonProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
-
   loading?: boolean;
   fullWidth?: boolean;
   icon?: boolean;
-
-  href?: string;
-  target?: string;
-  rel?: string;
-}
+  disabled?: boolean;
+};
+type Props = CommonProps & (
+  | (Omit<HTMLAttributes<'button'>, keyof CommonProps> & { href?: never; target?: never; rel?: never })
+  | (Omit<HTMLAttributes<'a'>, keyof CommonProps | 'href'> & { href: string })
+);
 
 const {
   variant = 'primary',
@@ -44,8 +44,8 @@ const {
   ...attrs
 } = Astro.props;
 
-const isLink = Boolean(href);
-const isDisabled = disabled || loading;
+const isLink = href !== undefined;
+const isDisabled = !!disabled || loading;
 
 const isExternal = href
   ? isExternalUrl(href)
@@ -70,7 +70,7 @@ const classes = buttonVariants({
   disabled: isDisabled,
   fullWidth,
   icon,
-  className,
+  className: className ?? undefined,
 });
 ---
 
@@ -116,8 +116,11 @@ const classes = buttonVariants({
   tabindex={
     isLink && isDisabled
       ? '-1'
-      : undefined
+      : attrs.tabindex
   }
+  onclick={isDisabled ? undefined : attrs.onclick}
+  onkeydown={isDisabled ? undefined : attrs.onkeydown}
+  onkeyup={isDisabled ? undefined : attrs.onkeyup}
 >
   <slot />
 </Element>

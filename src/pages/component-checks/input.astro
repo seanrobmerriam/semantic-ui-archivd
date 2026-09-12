@@ -1,0 +1,8 @@
+---
+import Input from '../../components/Input/Input.astro';
+import Checks from '../../components/Input/InputChecks';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Input checks</title></head><body><main>
+<h1>Input</h1><section aria-label="Astro"><h2>Astro</h2><form><label for="a-email">Email</label><Input id="a-email" name="email" type="email" required /><Input aria-label="Busy" loading error nativeSize={12} /><Input aria-label="Disabled" disabled /><button type="reset">Reset</button></form></section>
+<section aria-label="React"><h2>React</h2><Checks client:load /></section>
+</main></body></html>

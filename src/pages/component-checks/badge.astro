@@ -1,0 +1,22 @@
+---
+import Badge from '../../components/Badge/Badge.astro';
+import ReactExamples from '../../components/Badge/Badge.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Badge checks</title></head>
+  <body>
+    <main>
+      <h1>Badge</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Badge data-example="default" class="asu-check-example" circular>0</Badge>
+        <Badge variant="basic" color="teal" size="lg">Ready</Badge>
+        <Badge size="sm">Count</Badge>
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

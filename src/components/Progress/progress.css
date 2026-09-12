@@ -1,0 +1,20 @@
+@import "semantic-ui-css/components/progress.css";
+.ui.progress > .bar {
+  width: var(--asu-progress-percent);
+  min-width: 0;
+}
+.ui.progress[data-indeterminate] > .bar {
+  animation: asu-progress-pulse 1.5s ease-in-out infinite alternate;
+}
+@keyframes asu-progress-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui.progress > .bar,
+  .ui.progress > .bar::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

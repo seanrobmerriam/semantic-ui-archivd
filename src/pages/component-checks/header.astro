@@ -1,0 +1,27 @@
+---
+import Header from '../../components/Header/Header.astro';
+import ReactExamples from '../../components/Header/Header.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Header checks</title></head>
+  <body>
+    <main>
+      <h1>Header</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Header data-example="default" class="asu-check-example" level={2} dividing>Account</Header>
+        <Header>Default heading</Header>
+        <Header level={1} size="lg">Level one</Header>
+        <Header level={3} color="teal">Level three</Header>
+        <Header level={4}>Level four</Header>
+        <Header level={5}>Level five</Header>
+        <Header level={6}>Level six</Header>
+        <Header block>Settings<span slot="subheader">Manage preferences</span></Header>
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

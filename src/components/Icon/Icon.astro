@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { iconVariants, type IconVariantOptions } from './icon.variants';
+import '../../styles/semantic.css';
+import './icon.css';
+
+interface Props extends Omit<HTMLAttributes<'i'>, keyof IconVariantOptions>, Omit<IconVariantOptions, 'className'> { name: string; decorative?: boolean; label?: string; }
+const { name, size, loading, disabled, decorative = true, label, class: className, ...attrs } = Astro.props;
+if (!decorative && !label?.trim()) throw new Error('A meaningful Icon requires a nonempty label.');
+const classes = iconVariants({ name, size, loading, disabled, className: className ?? undefined });
+---
+<i {...attrs} class={classes} aria-hidden={decorative ? true : undefined} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : label}></i>

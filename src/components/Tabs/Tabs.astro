@@ -1,0 +1,25 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {cn} from '@/lib/cn';
+import {tabsVariants,tabsMenuVariants,initialTab,type TabsItem,type TabsVariant} from './tabs.variants';
+import '../../styles/semantic.css';
+import './tabs.css';
+interface Props extends HTMLAttributes<'div'>{id:string;items:TabsItem[];defaultValue?:string;variant?:TabsVariant;}
+const {id,items,defaultValue,variant='tabular',class:className,...attrs}=Astro.props;
+const selected=initialTab(items,defaultValue);
+---
+<asu-tabs><div {...attrs} id={id} class={tabsVariants({variant,className:className??undefined})}><div class={tabsMenuVariants(variant)} role="tablist" aria-label={attrs['aria-label']??'Tabs'}>{items.map(item=><button type="button" class={cn('item',item.id===selected&&'active')} role="tab" id={`${id}-tab-${item.id}`} aria-controls={`${id}-panel-${item.id}`} aria-selected={item.id===selected} disabled={item.disabled} tabindex={item.id===selected?0:-1}>{item.label}</button>)}</div>{items.map(item=><div class="ui segment" role="tabpanel" id={`${id}-panel-${item.id}`} aria-labelledby={`${id}-tab-${item.id}`} tabindex="0">{item.content}</div>)}</div></asu-tabs>
+<script>
+import {nextTabIndex} from './tabs.variants';
+class AsuTabs extends HTMLElement {
+ private cleanup?:()=>void;
+ connectedCallback(){this.cleanup?.();const controller=new AbortController();const signal=controller.signal;this.cleanup=()=>controller.abort();
+ const tabs=Array.from(this.querySelectorAll<HTMLButtonElement>('[role="tab"]'));const panels=Array.from(this.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+ const activate=(tab?:HTMLButtonElement)=>{for(const button of tabs){const selected=button===tab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;button.classList.toggle('active',selected);}for(const panel of panels)panel.hidden=panel.id!==tab?.getAttribute('aria-controls');};
+ activate(tabs.find(tab=>tab.getAttribute('aria-selected')==='true'));
+ for(const tab of tabs){tab.addEventListener('click',()=>activate(tab),{signal});tab.addEventListener('keydown',event=>{const enabled=tabs.filter(tab=>!tab.disabled);const next=nextTabIndex(event.key,enabled.indexOf(tab),enabled.length);if(next!==undefined&&enabled[next]){event.preventDefault();activate(enabled[next]);enabled[next].focus();}},{signal});}
+ }
+ disconnectedCallback(){this.cleanup?.();}
+}
+if(!customElements.get('asu-tabs'))customElements.define('asu-tabs',AsuTabs);
+</script>

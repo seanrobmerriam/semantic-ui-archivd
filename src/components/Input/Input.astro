@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { inputVariants, type InputVariantOptions } from './input.variants';
+import '../../styles/semantic.css';
+import './input.css';
+interface Props extends Omit<HTMLAttributes<'input'>,'size' | 'disabled'>, Omit<InputVariantOptions,'className'> { wrapperClass?: string; nativeSize?: number; }
+const {size,fluid,loading,error,disabled,wrapperClass,nativeSize,...attrs} = Astro.props;
+
+---
+<div class={inputVariants({size,fluid,loading,error,disabled,className:wrapperClass})}><slot name="leading" /><input {...attrs} size={nativeSize} disabled={disabled} aria-busy={attrs["aria-busy"] ?? (loading ? "true" : undefined)} aria-invalid={attrs["aria-invalid"] ?? (error ? "true" : undefined)} /><slot name="trailing" /></div>

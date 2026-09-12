@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { formVariants, type FormVariantOptions } from './form.variants';
+import '../../styles/semantic.css';
+import './form.css';
+interface Props extends HTMLAttributes<'form'>, Omit<FormVariantOptions,'className'> {}
+const {state, size, inverted, class: className, ...attrs} = Astro.props;
+
+---
+<form {...attrs} class={formVariants({state,size,inverted,className:className ?? undefined})} aria-busy={attrs["aria-busy"] ?? (state === "loading" ? "true" : undefined)}><slot /></form>

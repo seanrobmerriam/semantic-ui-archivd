@@ -1,0 +1,8 @@
+---
+import Checkbox from '../../components/Checkbox/Checkbox.astro';
+import Checks from '../../components/Checkbox/CheckboxChecks';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Checkbox checks</title></head><body><main>
+<h1>Checkbox</h1><section aria-label="Astro"><h2>Astro</h2><form><Checkbox id="a-terms" name="terms" label="Accept terms" /><Checkbox id="a-disabled" label="Disabled" disabled /><Checkbox id="a-toggle" label="Toggle" variant="toggle" defaultChecked /><Checkbox id="a-slider" label="Slider" variant="slider" /><button type="reset">Reset</button></form></section>
+<section aria-label="React"><h2>React</h2><Checks client:load /></section>
+</main></body></html>

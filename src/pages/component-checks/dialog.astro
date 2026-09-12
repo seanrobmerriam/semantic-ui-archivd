@@ -1,0 +1,10 @@
+---
+import Dialog from '../../components/Dialog/Dialog.astro';
+import DialogExamples from './_DialogExamples';
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Dialog checks</title></head><body><main><h1>Dialog</h1><section aria-label="Astro"><h2>Astro</h2><button data-asu-modal-open="astro-remove">Remove item</button><Dialog id="astro-remove" title="Remove item?" description="Permanently delete this item." destructive>Removal cannot be undone.</Dialog><output role="status" id="astro-confirmations">0 confirmations</output></section><section aria-label="React"><h2>React</h2><DialogExamples client:load/></section></main></body></html>
+<style>main { max-width: 60rem; margin: auto; padding: 1rem; } section { margin-block: 2rem; } section > :global(*) { margin-block: 1rem; }</style>
+
+<script>
+const dialog=document.getElementById('astro-remove');let count=0;dialog?.addEventListener('asu:confirm',()=>{const output=document.getElementById('astro-confirmations');if(output)output.textContent=`${++count} confirmations`;});
+</script>

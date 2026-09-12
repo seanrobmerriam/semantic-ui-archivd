@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { listVariants, type ListVariantOptions } from './list.variants';
+import '../../styles/semantic.css';
+import './list.css';
+
+interface Props extends Omit<HTMLAttributes<'ol'>, keyof ListVariantOptions>, Omit<ListVariantOptions, 'className'> {  }
+const { ordered, bulleted, divided, relaxed, horizontal, class: className, ...attrs } = Astro.props;
+const Tag = ordered ? 'ol' : 'ul';
+const classes = listVariants({ ordered, bulleted, divided, relaxed, horizontal, className: className ?? undefined });
+---
+<Tag {...attrs} class={classes} ><slot /></Tag>

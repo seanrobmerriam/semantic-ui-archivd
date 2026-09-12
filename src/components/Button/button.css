@@ -24,7 +24,6 @@
   background-color: var(--asu-color-primary-active);
 }
 
-
 /* -------------------------------------------------------------------------- */
 /* Secondary                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -43,7 +42,6 @@
 .ui.secondary.button:active {
   background-color: var(--asu-color-secondary-active);
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Destructive                                                                */
@@ -64,7 +62,6 @@
   background-color: var(--asu-color-destructive-active);
 }
 
-
 /* -------------------------------------------------------------------------- */
 /* Outline                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -73,8 +70,7 @@
   background: transparent !important;
   color: var(--asu-color-text) !important;
 
-  box-shadow:
-    0 0 0 1px var(--asu-color-border) inset !important;
+  box-shadow: 0 0 0 1px var(--asu-color-border) inset !important;
 }
 
 .ui.basic.button.asu-button--outline:hover,
@@ -82,10 +78,8 @@
   background: var(--asu-color-surface-hover) !important;
   color: var(--asu-color-text) !important;
 
-  box-shadow:
-    0 0 0 1px var(--asu-color-border-strong) inset !important;
+  box-shadow: 0 0 0 1px var(--asu-color-border-strong) inset !important;
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Ghost                                                                      */
@@ -106,7 +100,6 @@
 .ui.button.asu-button--ghost:active {
   background: var(--asu-color-surface-active);
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Link                                                                       */
@@ -144,20 +137,15 @@
   color: var(--asu-color-link-active);
 }
 
-
 /* -------------------------------------------------------------------------- */
 /* Focus                                                                      */
 /* -------------------------------------------------------------------------- */
 
 .ui.button:focus-visible {
-  outline:
-    var(--asu-focus-ring-width)
-    solid
-    var(--asu-focus-ring-color);
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
 
   outline-offset: var(--asu-focus-ring-offset);
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Disabled                                                                   */
@@ -169,7 +157,6 @@ a.ui.button[aria-disabled="true"] {
   cursor: not-allowed;
 }
 
-
 /* -------------------------------------------------------------------------- */
 /* Icon buttons                                                               */
 /* -------------------------------------------------------------------------- */
@@ -179,7 +166,6 @@ a.ui.button[aria-disabled="true"] {
   align-items: center;
   justify-content: center;
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Motion                                                                     */
@@ -192,4 +178,12 @@ a.ui.button[aria-disabled="true"] {
     border-color var(--asu-transition-fast),
     box-shadow var(--asu-transition-fast),
     opacity var(--asu-transition-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui.button {
+    transition: none;
+  }
+  .ui.loading.button::after {
+    animation: none;
+  }
 }

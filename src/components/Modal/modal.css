@@ -1,0 +1,38 @@
+@import "semantic-ui-css/components/modal.css";
+asu-modal {
+  display: contents;
+}
+dialog.ui.modal.asu-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(90vw, var(--asu-modal-width, 42rem));
+  max-width: calc(100vw - var(--asu-space-8));
+  max-height: calc(100dvh - var(--asu-space-8));
+  overflow: auto;
+  background: var(--asu-color-surface);
+  color: var(--asu-color-text);
+  border-radius: var(--asu-radius-lg);
+  box-shadow: var(--asu-shadow-lg);
+}
+dialog.ui.modal.asu-modal[open] {
+  display: block;
+}
+dialog.ui.modal.asu-modal:not([open]) {
+  display: none;
+}
+dialog.asu-modal::backdrop {
+  background: var(--asu-color-backdrop, rgb(0 0 0 / 0.5));
+}
+dialog.asu-modal :focus-visible {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.asu-modal,
+  dialog.asu-modal::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

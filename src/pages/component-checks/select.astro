@@ -1,0 +1,8 @@
+---
+import Select from '../../components/Select/Select.astro';
+import Checks from '../../components/Select/SelectChecks';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Select checks</title></head><body><main>
+<h1>Select</h1><section aria-label="Astro"><h2>Astro</h2><form><label for="a-size">Size</label><Select id="a-size" name="size" placeholder="Choose size" required options={[{value:"sm",label:"Small"},{value:"lg",label:"Large"},{value:"xxl",label:"Disabled",disabled:true}]} /><Select aria-label="Multiple" name="many" multiple options={[{value:"one",label:"One"},{value:"two",label:"Two"}]} value={["one"]} /><button type="reset">Reset</button></form></section>
+<section aria-label="React"><h2>React</h2><Checks client:load /></section>
+</main></body></html>

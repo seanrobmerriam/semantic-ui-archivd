@@ -1,0 +1,31 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {cn} from '@/lib/cn';
+import {accordionVariants,initialOpenIds,type AccordionItem} from './accordion.variants';
+import '../../styles/semantic.css';
+import './accordion.css';
+interface Props extends HTMLAttributes<'div'>{items:AccordionItem[];multiple?:boolean;defaultOpenIds?:string[];}
+const {items,multiple=false,defaultOpenIds=[],class:className,...attrs}=Astro.props;
+const openIds=initialOpenIds(items,defaultOpenIds,multiple);
+---
+<asu-accordion data-multiple={multiple}><div {...attrs} class={accordionVariants({className:className??undefined})}>{items.map(item=><details open={openIds.includes(item.id)}><summary class={cn('title',openIds.includes(item.id)&&'active')} aria-disabled={item.disabled||undefined}>{item.title}</summary><div class={cn('content',openIds.includes(item.id)&&'active')}>{item.content}</div></details>)}</div></asu-accordion>
+<script>
+class AsuAccordion extends HTMLElement {
+ private cleanup?:()=>void;
+ connectedCallback(){
+  this.cleanup?.();const controller=new AbortController();const signal=controller.signal;this.cleanup=()=>controller.abort();
+  const details=Array.from(this.querySelectorAll('details'));
+  for(const item of details){
+   const summary=item.querySelector('summary')!;
+   summary.addEventListener('click',event=>{if(summary.getAttribute('aria-disabled')==='true')event.preventDefault();},{signal});
+   summary.addEventListener('keydown',event=>{if(summary.getAttribute('aria-disabled')==='true'&&(event.key==='Enter'||event.key===' '))event.preventDefault();},{signal});
+   item.addEventListener('toggle',()=>{
+    if(item.open&&this.dataset.multiple!=='true')for(const other of details)if(other!==item)other.open=false;
+    for(const detail of details){detail.querySelector('summary')?.classList.toggle('active',detail.open);detail.querySelector('.content')?.classList.toggle('active',detail.open);}
+   },{signal});
+  }
+ }
+ disconnectedCallback(){this.cleanup?.();}
+}
+if(!customElements.get('asu-accordion'))customElements.define('asu-accordion',AsuAccordion);
+</script>

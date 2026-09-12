@@ -1,5 +1,7 @@
 # Semantic UI Components Implementation Plan
 
+> Implementation delivered 2026-09-11. See [verification and adaptations](../../components/implementation-status.md) and the [component reference](../../components/README.md). The original procedure below is retained as the implementation specification.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Delegate only if the user authorizes it.
 
 **Goal:** Deliver matching Astro and React implementations for all 30 components in `components.md`.

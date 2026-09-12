@@ -1,0 +1,25 @@
+@import "semantic-ui-css/components/checkbox.css";
+
+/* Base */
+.ui.radio.checkbox {
+  font-family: var(--asu-font-family);
+}
+
+/* Keep the native control focus visible on its styled label. */
+.ui.radio.checkbox input:focus-visible ~ label::before {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui.radio.checkbox,
+  .ui.radio.checkbox *,
+  .ui.radio.checkbox::before,
+  .ui.radio.checkbox::after,
+  .ui.radio.checkbox *::before,
+  .ui.radio.checkbox *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

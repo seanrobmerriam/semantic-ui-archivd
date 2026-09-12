@@ -52,7 +52,7 @@ const classes = navbarVariants({
   compact,
   fluid,
   stackable,
-  className,
+  className: className ?? undefined,
 });
 
 const hasBrand = Astro.slots.has('brand');
@@ -75,9 +75,7 @@ const hasEnd = Astro.slots.has('end');
 
   {
     hasStart && (
-      <div class="asu-navbar__start">
-        <slot name="start" />
-      </div>
+      <slot name="start" />
     )
   }
 

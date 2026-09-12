@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import {progressVariants,normalizeProgress,type ProgressVariantOptions} from './progress.variants';
+import '../../styles/semantic.css';
+import './progress.css';
+interface Props extends Omit<HTMLAttributes<'div'>,'color'>,Omit<ProgressVariantOptions,'className'> {value?:number;max?:number;label:string;}
+const {value,max=100,label,color,size,indicating,class:className,style,...attrs}=Astro.props;
+const state=normalizeProgress(value,max);
+const customStyle = typeof style === 'object' && style !== null
+  ? Object.entries(style).map(([key, value]) => `${key}:${value}`).join(';')
+  : style ?? '';
+---
+<div {...attrs} class={progressVariants({color,size,indicating,className:className??undefined})} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={state.max} aria-valuenow={state.value} data-indeterminate={state.value===undefined||undefined} style={`${customStyle};--asu-progress-percent:${state.percent??35}%`}><div class="bar">{state.percent!==undefined&&<div class="progress">{Math.round(state.percent)}%</div>}</div><div class="label">{label}</div></div>

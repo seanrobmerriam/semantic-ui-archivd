@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { statisticVariants, type StatisticVariantOptions } from './statistic.variants';
+import '../../styles/semantic.css';
+import './statistic.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof StatisticVariantOptions>, Omit<StatisticVariantOptions, 'className'> { value: string | number; label: string; }
+const { size, color, horizontal, inverted, value, label, class: className, ...attrs } = Astro.props;
+const classes = statisticVariants({ size, color, horizontal, inverted, className: className ?? undefined });
+---
+<div {...attrs} class={classes} ><div class="value">{value}</div><div class="label">{label}</div></div>

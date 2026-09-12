@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { alertVariants, type AlertVariantOptions } from './alert.variants';
+import '../../styles/semantic.css';
+import './alert.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof AlertVariantOptions>, Omit<AlertVariantOptions, 'className'> { title?: string; }
+const { variant = 'info', title, role, class: className, ...attrs } = Astro.props;
+const classes = alertVariants({ variant, className: className ?? undefined });
+---
+<div {...attrs} class={classes} role={role ?? (variant === "error" || variant === "warning" ? "alert" : "status")}>{title && <div class="header">{title}</div>}<slot /></div>

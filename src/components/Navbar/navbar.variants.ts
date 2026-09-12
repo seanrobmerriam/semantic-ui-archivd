@@ -1,36 +1,26 @@
-import { cn } from '@/lib/cn';
+import { cn } from "@/lib/cn";
 
 export type NavbarVariant =
-  | 'default'
-  | 'secondary'
-  | 'pointing'
-  | 'tabular'
-  | 'text';
+  "default" | "secondary" | "pointing" | "tabular" | "text";
 
-export type NavbarSize =
-  | 'sm'
-  | 'md'
-  | 'lg';
+export type NavbarSize = "sm" | "md" | "lg";
 
-export type NavbarPosition =
-  | 'static'
-  | 'top'
-  | 'bottom';
+export type NavbarPosition = "static" | "top" | "bottom";
 
 export type NavbarColor =
-  | 'red'
-  | 'orange'
-  | 'yellow'
-  | 'olive'
-  | 'green'
-  | 'teal'
-  | 'blue'
-  | 'violet'
-  | 'purple'
-  | 'pink'
-  | 'brown'
-  | 'grey'
-  | 'black';
+  | "red"
+  | "orange"
+  | "yellow"
+  | "olive"
+  | "green"
+  | "teal"
+  | "blue"
+  | "violet"
+  | "purple"
+  | "pink"
+  | "brown"
+  | "grey"
+  | "black";
 
 export interface NavbarVariantOptions {
   variant?: NavbarVariant;
@@ -48,29 +38,29 @@ export interface NavbarVariantOptions {
 }
 
 const variantClasses: Record<NavbarVariant, string> = {
-  default: '',
-  secondary: 'secondary',
-  pointing: 'pointing',
-  tabular: 'tabular',
-  text: 'text',
+  default: "",
+  secondary: "secondary",
+  pointing: "pointing",
+  tabular: "tabular",
+  text: "text",
 };
 
 const sizeClasses: Record<NavbarSize, string> = {
-  sm: 'small',
-  md: '',
-  lg: 'large',
+  sm: "small",
+  md: "",
+  lg: "large",
 };
 
 const positionClasses: Record<NavbarPosition, string> = {
-  static: '',
-  top: 'fixed top',
-  bottom: 'fixed bottom',
+  static: "",
+  top: "fixed top",
+  bottom: "fixed bottom",
 };
 
 export function navbarVariants({
-  variant = 'default',
-  size = 'md',
-  position = 'static',
+  variant = "default",
+  size = "md",
+  position = "static",
   color,
 
   inverted = false,
@@ -82,9 +72,9 @@ export function navbarVariants({
   className,
 }: NavbarVariantOptions = {}): string {
   return cn(
-    'ui',
-    'menu',
-    'asu-navbar',
+    "ui",
+    "menu",
+    "asu-navbar",
 
     variantClasses[variant],
     sizeClasses[size],
@@ -92,11 +82,11 @@ export function navbarVariants({
 
     color,
 
-    inverted && 'inverted',
-    borderless && 'borderless',
-    compact && 'compact',
-    fluid && 'fluid',
-    stackable && 'stackable',
+    inverted && "inverted",
+    borderless && "borderless",
+    compact && "compact",
+    fluid && "fluid",
+    stackable && "stackable",
 
     className,
   );

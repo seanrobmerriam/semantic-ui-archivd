@@ -1,0 +1,25 @@
+@import "semantic-ui-css/components/form.css";
+
+/* Base */
+.asu-textarea {
+  font-family: var(--asu-font-family);
+}
+
+/* Focus */
+.asu-textarea :is(input, textarea, select, button):focus-visible {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .asu-textarea,
+  .asu-textarea *,
+  .asu-textarea::before,
+  .asu-textarea::after,
+  .asu-textarea *::before,
+  .asu-textarea *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

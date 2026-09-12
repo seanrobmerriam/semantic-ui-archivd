@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { labelVariants, type LabelVariantOptions } from './label.variants';
+import '../../styles/semantic.css';
+import './label.css';
+import { isExternalUrl } from '@/lib/utils';
+
+interface Props extends Omit<HTMLAttributes<'a'>, keyof LabelVariantOptions>, Omit<LabelVariantOptions, 'className'> { href?: string; target?: string; rel?: string; }
+const { variant = 'default', size, color, circular, pointing, href, target, rel, class: className, ...attrs } = Astro.props;
+const Tag = href ? 'a' : 'span';
+const external = !!href && isExternalUrl(href);
+const classes = labelVariants({ variant, size, color, circular, pointing, className: className ?? undefined });
+---
+<Tag {...attrs} class={classes} href={href} target={target ?? (external ? "_blank" : undefined)} rel={rel ?? (external ? "noopener noreferrer" : undefined)}><slot />{Astro.slots.has('detail') && <span class="detail"><slot name="detail" /></span>}</Tag>

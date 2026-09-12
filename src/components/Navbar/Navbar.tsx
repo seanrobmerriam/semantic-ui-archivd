@@ -1,7 +1,4 @@
-import type {
-  HTMLAttributes,
-  ReactNode,
-} from 'react';
+import type { HTMLAttributes, ReactNode } from "react";
 
 import {
   navbarVariants,
@@ -9,13 +6,15 @@ import {
   type NavbarPosition,
   type NavbarSize,
   type NavbarVariant,
-} from './navbar.variants';
+} from "./navbar.variants";
 
-import '../../styles/semantic.css';
-import './navbar.css';
+import "../../styles/semantic.css";
+import "./navbar.css";
 
-export interface NavbarProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
+export interface NavbarProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  "color"
+> {
   children?: ReactNode;
 
   brand?: ReactNode;
@@ -41,10 +40,10 @@ export function Navbar({
   start,
   end,
 
-  variant = 'default',
-  size = 'md',
+  variant = "default",
+  size = "md",
   color,
-  position = 'static',
+  position = "static",
 
   inverted = false,
   borderless = false,
@@ -53,7 +52,7 @@ export function Navbar({
   stackable = false,
 
   className,
-  'aria-label': ariaLabel = 'Primary navigation',
+  "aria-label": ariaLabel = "Primary navigation",
 
   ...props
 }: NavbarProps) {
@@ -71,30 +70,14 @@ export function Navbar({
   });
 
   return (
-    <nav
-      {...props}
-      className={classes}
-      aria-label={ariaLabel}
-    >
-      {brand != null && (
-        <div className="asu-navbar__brand item">
-          {brand}
-        </div>
-      )}
+    <nav {...props} className={classes} aria-label={ariaLabel}>
+      {brand != null && <div className="asu-navbar__brand item">{brand}</div>}
 
-      {start != null && (
-        <div className="asu-navbar__start">
-          {start}
-        </div>
-      )}
+      {start != null && start}
 
       {children}
 
-      {end != null && (
-        <div className="right menu">
-          {end}
-        </div>
-      )}
+      {end != null && <div className="right menu">{end}</div>}
     </nav>
   );
 }

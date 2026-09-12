@@ -1,0 +1,17 @@
+@import "semantic-ui-css/components/loader.css";
+
+/* Base */
+.ui.loader {
+  font-family: var(--asu-font-family);
+}
+
+/* Reduced motion: retain the visible indicator without rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .ui.loader:after {
+    animation: none;
+  }
+}
+
+.ui.loader[hidden] {
+  display: none;
+}

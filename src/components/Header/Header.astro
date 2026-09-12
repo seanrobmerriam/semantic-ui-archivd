@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { headerVariants, type HeaderVariantOptions, type HeaderLevel } from './header.variants';
+import '../../styles/semantic.css';
+import './header.css';
+
+interface Props extends Omit<HTMLAttributes<'h2'>, keyof HeaderVariantOptions>, Omit<HeaderVariantOptions, 'className'> { level?: HeaderLevel; }
+const { size, dividing, block, inverted, color, level = 2, class: className, ...attrs } = Astro.props;
+const Tag = `h${level}` as `h${HeaderLevel}`;
+const classes = headerVariants({ size, dividing, block, inverted, color, className: className ?? undefined });
+---
+<Tag {...attrs} class={classes} ><slot />{Astro.slots.has('subheader') && <span class="sub header"><slot name="subheader" /></span>}</Tag>

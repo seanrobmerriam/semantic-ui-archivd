@@ -1,0 +1,7 @@
+---
+import Tabs from '../../components/Tabs/Tabs.astro';
+import ReactTabs from '../../components/Tabs/Tabs.tsx';
+const items=[{id:'general',label:'General',content:'Settings'},{id:'disabled',label:'Disabled',content:'Unavailable',disabled:true},{id:'security',label:'Security',content:'Security settings'}];
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Tabs checks</title></head><body><main><h1>Tabs</h1><section aria-label="Astro"><h2>Astro</h2><Tabs id="astro-settings" items={items} data-example="main"/><Tabs id="astro-second" items={items} defaultValue="disabled" variant="pointing" data-example="second"/><Tabs id="astro-empty" items={[]} data-example="empty"/><Tabs id="astro-disabled" items={[items[1]]} data-example="disabled"/></section><section aria-label="React"><h2>React</h2><ReactTabs client:load id="react-settings" items={items} data-example="main"/><ReactTabs client:load id="react-second" items={items} defaultValue="disabled" variant="pointing" data-example="second"/><ReactTabs client:load id="react-empty" items={[]} data-example="empty"/><ReactTabs client:load id="react-disabled" items={[items[1]]} data-example="disabled"/></section></main></body></html>
+<style>main { max-width: 60rem; margin: auto; padding: 1rem; } section { margin-block: 2rem; } section > :global(*) { margin-block: 1rem; }</style>

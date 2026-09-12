@@ -1,0 +1,6 @@
+@import "semantic-ui-css/components/statistic.css";
+
+/* Base */
+.ui.statistic {
+  font-family: var(--asu-font-family);
+}

@@ -14,7 +14,7 @@ import './card.css';
 
 type CardElement = 'div' | 'article';
 
-type Props = Omit<HTMLAttributes<'div'>, 'color'> & {
+type Props = (Omit<HTMLAttributes<'div'>, 'color'> | Omit<HTMLAttributes<'a'>, 'color'>) & {
   /**
    * HTML element used for a non-link card.
    *
@@ -77,7 +77,7 @@ const {
   ...attrs
 } = Astro.props;
 
-const isLink = Boolean(href);
+const isLink = href !== undefined;
 
 const isExternal = href
   ? isExternalUrl(href)
@@ -101,7 +101,7 @@ const classes = cardVariants({
   fluid,
   centered,
   linked: isLink,
-  className,
+  className: className ?? undefined,
 });
 
 const hasImage = Astro.slots.has('image');

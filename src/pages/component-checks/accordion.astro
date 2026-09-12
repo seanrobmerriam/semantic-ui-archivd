@@ -1,0 +1,7 @@
+---
+import Accordion from '../../components/Accordion/Accordion.astro';
+import ReactAccordion from '../../components/Accordion/Accordion.tsx';
+const items=[{id:'one',title:'Shipping',content:'Ships tomorrow.'},{id:'two',title:'Returns',content:'Free returns.'},{id:'three',title:'Disabled',content:'Unavailable.',disabled:true}];
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Accordion checks</title></head><body><main><h1>Accordion</h1><section aria-label="Astro"><h2>Astro</h2><Accordion items={items} defaultOpenIds={["one"]} data-example="single"/><Accordion items={items} multiple defaultOpenIds={["one","two"]} data-example="multiple"/><Accordion items={[]} data-example="empty"/></section><section aria-label="React"><h2>React</h2><ReactAccordion client:load items={items} defaultOpenIds={["one"]} data-example="single"/><ReactAccordion client:load items={items} multiple defaultOpenIds={["one","two"]} data-example="multiple"/><ReactAccordion client:load items={[]} data-example="empty"/></section></main></body></html>
+<style>main { max-width: 60rem; margin: auto; padding: 1rem; } section { margin-block: 2rem; } section > :global(*) { margin-block: 1rem; }</style>

@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { badgeVariants, type BadgeVariantOptions } from './badge.variants';
+import '../../styles/semantic.css';
+import './badge.css';
+
+interface Props extends Omit<HTMLAttributes<'span'>, keyof BadgeVariantOptions>, Omit<BadgeVariantOptions, 'className'> {  }
+const { variant, size, color, circular, class: className, ...attrs } = Astro.props;
+const classes = badgeVariants({ variant, size, color, circular, className: className ?? undefined });
+---
+<span {...attrs} class={classes} ><slot /></span>

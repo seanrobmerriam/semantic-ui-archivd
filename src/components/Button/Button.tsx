@@ -2,18 +2,18 @@ import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   ReactNode,
-} from 'react';
+} from "react";
 
-import { isExternalUrl } from '../lib/utils';
+import { isExternalUrl } from "@/lib/utils";
 
 import {
   buttonVariants,
   type ButtonSize,
   type ButtonVariant,
-} from './button.variants';
+} from "./button.variants";
 
-import '../../styles/semantic.css';
-import './button.css';
+import "../../styles/semantic.css";
+import "./button.css";
 
 interface CommonButtonProps {
   children?: ReactNode;
@@ -28,36 +28,29 @@ interface CommonButtonProps {
   className?: string;
 }
 
-export type NativeButtonProps =
-  CommonButtonProps &
-  Omit<
-    ButtonHTMLAttributes<HTMLButtonElement>,
-    keyof CommonButtonProps
-  > & {
+export type NativeButtonProps = CommonButtonProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof CommonButtonProps> & {
     href?: never;
   };
 
-export type LinkButtonProps =
-  CommonButtonProps &
+export type LinkButtonProps = CommonButtonProps &
   Omit<
     AnchorHTMLAttributes<HTMLAnchorElement>,
-    keyof CommonButtonProps | 'href'
+    keyof CommonButtonProps | "href"
   > & {
     href: string;
     disabled?: boolean;
   };
 
-export type ButtonProps =
-  | NativeButtonProps
-  | LinkButtonProps;
+export type ButtonProps = NativeButtonProps | LinkButtonProps;
 
 export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
     const {
       href,
 
-      variant = 'primary',
-      size = 'md',
+      variant = "primary",
+      size = "md",
 
       loading = false,
       fullWidth = false,
@@ -77,13 +70,9 @@ export function Button(props: ButtonProps) {
     const isDisabled = disabled || loading;
     const isExternal = isExternalUrl(href);
 
-    const linkTarget =
-      target ??
-      (isExternal ? '_blank' : undefined);
+    const linkTarget = target ?? (isExternal ? "_blank" : undefined);
 
-    const linkRel =
-      rel ??
-      (isExternal ? 'noopener noreferrer' : undefined);
+    const linkRel = rel ?? (isExternal ? "noopener noreferrer" : undefined);
 
     const classes = buttonVariants({
       variant,
@@ -104,7 +93,11 @@ export function Button(props: ButtonProps) {
         rel={isDisabled ? undefined : linkRel}
         aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}
-        tabIndex={isDisabled ? -1 : undefined}
+        tabIndex={isDisabled ? -1 : anchorProps.tabIndex}
+        onClick={isDisabled ? undefined : anchorProps.onClick}
+        onClickCapture={isDisabled ? undefined : anchorProps.onClickCapture}
+        onKeyDown={isDisabled ? undefined : anchorProps.onKeyDown}
+        onKeyUp={isDisabled ? undefined : anchorProps.onKeyUp}
       >
         {children}
       </a>
@@ -112,8 +105,8 @@ export function Button(props: ButtonProps) {
   }
 
   const {
-    variant = 'primary',
-    size = 'md',
+    variant = "primary",
+    size = "md",
 
     loading = false,
     fullWidth = false,
@@ -121,7 +114,7 @@ export function Button(props: ButtonProps) {
 
     disabled = false,
 
-    type = 'button',
+    type = "button",
 
     className,
     children,

@@ -1,0 +1,6 @@
+@import "semantic-ui-css/components/divider.css";
+
+/* Base */
+.ui.divider {
+  font-family: var(--asu-font-family);
+}

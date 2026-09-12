@@ -1,0 +1,25 @@
+---
+import Label from '../../components/Label/Label.astro';
+import ReactExamples from '../../components/Label/Label.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Label checks</title></head>
+  <body>
+    <main>
+      <h1>Label</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Label data-example="default" class="asu-check-example" color="teal">New</Label>
+        <Label size="lg" variant="basic">Downloads<span slot="detail">12</span></Label>
+        <Label href="https://example.com">External</Label>
+        <Label href="https://example.com" target="_self" rel="author">Override</Label>
+        <Label href="#local" pointing size="sm">Local</Label>
+        <Label circular>3</Label>
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

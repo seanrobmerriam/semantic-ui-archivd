@@ -1,0 +1,26 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {modalVariants} from './modal.variants';
+import '../../styles/semantic.css';
+import './modal.css';
+interface Props extends Omit<HTMLAttributes<'dialog'>,'title'|'open'>{id:string;title:string;open?:boolean;defaultOpen?:boolean;closeOnBackdrop?:boolean;}
+const {id,title,open,defaultOpen=false,closeOnBackdrop=true,class:className,...attrs}=Astro.props;
+---
+<asu-modal data-initial-open={open??defaultOpen} data-close-on-backdrop={closeOnBackdrop}><dialog {...attrs} id={id} class={modalVariants({className:className??undefined})} aria-labelledby={`${id}-title`}><div class="header" id={`${id}-title`}>{title}</div><div class="content"><slot /></div>{Astro.slots.has('actions')&&<div class="actions"><slot name="actions" /></div>}</dialog></asu-modal>
+<script>
+class AsuModal extends HTMLElement{
+ private cleanup?:()=>void;
+ connectedCallback(){this.cleanup?.();const dialog=this.querySelector('dialog');if(!dialog)return;const controller=new AbortController();const signal=controller.signal;let trigger:HTMLElement|null=null;
+ const emit=(open:boolean)=>dialog.dispatchEvent(new CustomEvent('asu:openchange',{bubbles:true,detail:{open}}));
+ const show=()=>{if(dialog.open)return;trigger=document.activeElement instanceof HTMLElement?document.activeElement:null;dialog.showModal();emit(true);};
+ const close=()=>{if(dialog.open)dialog.close();};
+ document.addEventListener('click',event=>{const target=event.target instanceof Element?event.target.closest<HTMLButtonElement>('button[data-asu-modal-open]'):null;if(target?.dataset.asuModalOpen===dialog.id&&!target.disabled)show();},{signal});
+ dialog.addEventListener('click',event=>{const target=event.target instanceof Element?event.target.closest('button[data-asu-modal-close]'):null;if(target&&target.closest('dialog')===dialog)close();if(this.dataset.closeOnBackdrop==='true'&&event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();}},{signal});
+ dialog.addEventListener('close',()=>{emit(false);if(trigger?.isConnected)trigger.focus();},{signal});
+ this.cleanup=()=>{controller.abort();if(dialog.open)dialog.close();if(trigger?.isConnected)trigger.focus();};
+ if(this.dataset.initialOpen==='true')show();
+ }
+ disconnectedCallback(){this.cleanup?.();}
+}
+if(!customElements.get('asu-modal'))customElements.define('asu-modal',AsuModal);
+</script>

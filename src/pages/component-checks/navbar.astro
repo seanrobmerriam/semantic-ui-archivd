@@ -1,0 +1,12 @@
+---
+import Navbar from '../../components/Navbar/Navbar.astro';
+import NavbarExamples from './_NavbarExamples';
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Navbar checks</title></head><body>
+<section aria-label="Astro"><h1>Astro Navbar</h1>
+<Navbar id="astro-nav" data-example="nav" variant="secondary" stackable><a slot="brand" href="/">ASU</a><a slot="start" class="item" href="/" aria-current="page">Home</a><a class="item" href="/docs">Docs</a><a slot="end" class="item" href="/account">Account</a></Navbar>
+<Navbar aria-label="Secondary links" variant="pointing"><a class="active item" href="/">Overview</a></Navbar>
+</section>
+<section aria-label="React"><h1>React Navbar</h1>
+<NavbarExamples />
+</section></body></html>

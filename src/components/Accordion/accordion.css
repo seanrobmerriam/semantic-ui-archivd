@@ -1,0 +1,27 @@
+@import "semantic-ui-css/components/accordion.css";
+asu-accordion {
+  display: block;
+}
+.ui.accordion.asu-accordion details[open] > .content {
+  display: block;
+}
+.ui.accordion.asu-accordion details:not([open]) > .content {
+  display: none;
+}
+.ui.accordion.asu-accordion summary.title {
+  display: list-item;
+  margin-left: var(--asu-space-4);
+}
+.ui.accordion summary:focus-visible {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}
+.ui.accordion summary[aria-disabled="true"] {
+  color: var(--asu-color-text-muted);
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui.accordion * {
+    transition: none !important;
+  }
+}

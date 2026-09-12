@@ -1,0 +1,15 @@
+---
+import Card from '../../components/Card/Card.astro';
+import CardExamples from './_CardExamples';
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Card checks</title></head><body>
+<section aria-label="Astro"><h1>Astro Card</h1>
+<Card id="astro-card" data-example="full" variant="raised" fluid><span slot="image">Media</span><span slot="header">Account</span><span slot="meta">Updated today</span>Account overview<span slot="extra">Extra information</span></Card>
+<Card data-testid="empty" />
+<Card href="https://example.com" download="report" hreflang="en">External</Card>
+<Card href="https://example.com" target="_self" rel="author">Override</Card>
+{(['default','raised','outline','flat'] as const).map(variant=><Card variant={variant}>{variant}</Card>)}
+</section>
+<section aria-label="React"><h1>React Card</h1>
+<CardExamples />
+</section></body></html>

@@ -1,0 +1,6 @@
+@import "../Label/label.css";
+
+/* Base */
+.ui.label {
+  font-family: var(--asu-font-family);
+}

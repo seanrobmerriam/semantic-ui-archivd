@@ -1,0 +1,25 @@
+@import "semantic-ui-css/components/checkbox.css";
+
+/* Base */
+.ui.checkbox {
+  font-family: var(--asu-font-family);
+}
+
+/* Keep the native control focus visible on its styled label. */
+.ui.checkbox input:focus-visible ~ label::before {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui.checkbox,
+  .ui.checkbox *,
+  .ui.checkbox::before,
+  .ui.checkbox::after,
+  .ui.checkbox *::before,
+  .ui.checkbox *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

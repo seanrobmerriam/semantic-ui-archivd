@@ -1,0 +1,5 @@
+@import "semantic-ui-css/components/breadcrumb.css";
+.ui.breadcrumb a:focus-visible {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}

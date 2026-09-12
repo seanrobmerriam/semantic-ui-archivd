@@ -1,0 +1,11 @@
+@import "semantic-ui-css/components/label.css";
+
+/* Base */
+.ui.label {
+  font-family: var(--asu-font-family);
+}
+
+a.ui.label:focus-visible {
+  outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+  outline-offset: var(--asu-focus-ring-offset);
+}

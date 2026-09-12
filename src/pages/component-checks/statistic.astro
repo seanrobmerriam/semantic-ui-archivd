@@ -1,0 +1,22 @@
+---
+import Statistic from '../../components/Statistic/Statistic.astro';
+import ReactExamples from '../../components/Statistic/Statistic.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Statistic checks</title></head>
+  <body>
+    <main>
+      <h1>Statistic</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Statistic data-example="default" class="asu-check-example" value={0} label="Open issues" />
+        <Statistic value={123456789} label="Total observations" size="sm" />
+        <Statistic value="98%" label="A longer descriptive label for the completion rate" horizontal color="teal" />
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

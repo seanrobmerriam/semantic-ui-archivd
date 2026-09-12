@@ -1,0 +1,6 @@
+@import "semantic-ui-css/components/container.css";
+
+/* Base */
+.ui.container {
+  font-family: var(--asu-font-family);
+}

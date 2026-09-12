@@ -1,0 +1,6 @@
+---
+import Modal from '../../components/Modal/Modal.astro';
+import ModalExamples from './_ModalExamples';
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Modal checks</title></head><body><main><h1>Modal</h1><section aria-label="Astro"><h2>Astro</h2><button data-asu-modal-open="astro-help">Open help</button><Modal id="astro-help" title="Help">Contact support.<input aria-label="Message"/><button slot="actions" data-asu-modal-close>Close</button></Modal><button data-asu-modal-open="astro-second">Open second</button><Modal id="astro-second" title="Second" closeOnBackdrop={false}>Backdrop stays open.<button slot="actions" data-asu-modal-close>Close</button></Modal></section><section aria-label="React"><h2>React</h2><ModalExamples client:load/></section></main></body></html>
+<style>main { max-width: 60rem; margin: auto; padding: 1rem; } section { margin-block: 2rem; } section > :global(*) { margin-block: 1rem; }</style>

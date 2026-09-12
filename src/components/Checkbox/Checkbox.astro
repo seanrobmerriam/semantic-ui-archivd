@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { checkboxVariants, type CheckboxVariantOptions } from './checkbox.variants';
+import '../../styles/semantic.css';
+import './checkbox.css';
+interface Props extends Omit<HTMLAttributes<'input'>,'type' | 'id' | 'name' | 'value' | 'disabled'>, Omit<CheckboxVariantOptions,'className'> { id: string; label: string; defaultChecked?: boolean; wrapperClass?: string; name?: string; value?: string; }
+const {variant,disabled,id,label,wrapperClass,checked,defaultChecked,...attrs} = Astro.props;
+
+---
+<div class={checkboxVariants({variant,disabled,className:wrapperClass})}><input {...attrs} id={id} type="checkbox" disabled={disabled} checked={checked ?? defaultChecked} /><label for={id}>{label}</label></div>

@@ -1,17 +1,9 @@
-import { cn } from '@/lib/cn';
+import { cn } from "@/lib/cn";
 
 export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'outline'
-  | 'ghost'
-  | 'link'
-  | 'destructive';
+  "primary" | "secondary" | "outline" | "ghost" | "link" | "destructive";
 
-export type ButtonSize =
-  | 'sm'
-  | 'md'
-  | 'lg';
+export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonVariantOptions {
   variant?: ButtonVariant;
@@ -24,23 +16,23 @@ export interface ButtonVariantOptions {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'primary',
-  secondary: 'secondary',
-  outline: 'basic asu-button--outline',
-  ghost: 'asu-button--ghost',
-  link: 'asu-button--link',
-  destructive: 'negative',
+  primary: "primary",
+  secondary: "secondary",
+  outline: "basic asu-button--outline",
+  ghost: "asu-button--ghost",
+  link: "asu-button--link",
+  destructive: "negative",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'small',
-  md: '',
-  lg: 'large',
+  sm: "small",
+  md: "",
+  lg: "large",
 };
 
 export function buttonVariants({
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   loading = false,
   disabled = false,
   fullWidth = false,
@@ -48,16 +40,16 @@ export function buttonVariants({
   className,
 }: ButtonVariantOptions = {}): string {
   return cn(
-    'ui',
-    'button',
+    "ui",
+    "button",
 
     variantClasses[variant],
     sizeClasses[size],
 
-    loading && 'loading',
-    disabled && 'disabled',
-    fullWidth && 'fluid',
-    icon && 'icon',
+    loading && "loading",
+    disabled && "disabled",
+    fullWidth && "fluid",
+    icon && "icon",
 
     className,
   );

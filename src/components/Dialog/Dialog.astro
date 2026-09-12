@@ -1,0 +1,19 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import Modal from '../Modal/Modal.astro';
+import Button from '../Button/Button.astro';
+import {dialogVariants} from './dialog.variants';
+import '../../styles/semantic.css';
+import './dialog.css';
+interface Props extends Omit<HTMLAttributes<'dialog'>,'title'|'open'>{id:string;title:string;description?:string;confirmLabel?:string;cancelLabel?:string;destructive?:boolean;open?:boolean;defaultOpen?:boolean;closeOnBackdrop?:boolean;}
+const {id,title,description,confirmLabel='Confirm',cancelLabel='Cancel',destructive=false,class:className,...attrs}=Astro.props;
+---
+<asu-confirmation><Modal {...attrs} id={id} title={title} class={dialogVariants({className:className??undefined})} aria-describedby={attrs['aria-describedby']??(description?`${id}-description`:undefined)}>{description&&<p id={`${id}-description`}>{description}</p>}<slot /><Fragment slot="actions"><Button variant="secondary" autofocus data-asu-modal-close>{cancelLabel}</Button><Button variant={destructive?'destructive':'primary'} data-asu-confirm>{confirmLabel}</Button></Fragment></Modal></asu-confirmation>
+<script>
+class AsuConfirmation extends HTMLElement{
+ private cleanup?:()=>void;
+ connectedCallback(){this.cleanup?.();const controller=new AbortController();this.cleanup=()=>controller.abort();this.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button[data-asu-confirm]'):null;if(button&&this.contains(button)){const dialog=button.closest('dialog');if(dialog?.open){dialog.dispatchEvent(new CustomEvent('asu:confirm',{bubbles:true}));dialog.close();}}},{signal:controller.signal});}
+ disconnectedCallback(){this.cleanup?.();}
+}
+if(!customElements.get('asu-confirmation'))customElements.define('asu-confirmation',AsuConfirmation);
+</script>

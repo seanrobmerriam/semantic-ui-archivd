@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { dividerVariants, type DividerVariantOptions } from './divider.variants';
+import '../../styles/semantic.css';
+import './divider.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof DividerVariantOptions>, Omit<DividerVariantOptions, 'className'> {  }
+const { horizontal, hidden, fitted, inverted, section, class: className, ...attrs } = Astro.props;
+const hasContent = Astro.slots.has('default');
+const classes = dividerVariants({ horizontal: horizontal || hasContent, hidden, fitted, inverted, section, className: className ?? undefined });
+---
+{hasContent ? <div {...attrs} class={classes} role="separator" aria-hidden={hidden || undefined}><slot /></div> : <hr {...attrs} class={classes} aria-hidden={hidden || undefined} />}

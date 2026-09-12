@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import { paginationVariants,paginationItems,paginationBounds } from './pagination.variants';
+import '../../styles/semantic.css';
+import './pagination.css';
+interface Props extends HTMLAttributes<'nav'> { page:number; totalPages:number; hrefForPage:(page:number)=>string; label?:string; siblingCount?:number; }
+const {page,totalPages,hrefForPage,label='Pagination',siblingCount=1,class:className,...attrs}=Astro.props;
+const bounds=paginationBounds(page,totalPages);const items=paginationItems(page,totalPages,siblingCount);
+---
+<nav aria-label={label} {...attrs} class={paginationVariants({className:className??undefined})}>{bounds.total>0&&<><a class={cn('item',bounds.page===1&&'disabled')} href={bounds.page===1?undefined:hrefForPage(bounds.page-1)} aria-disabled={bounds.page===1||undefined} tabindex={bounds.page===1?-1:undefined}>Previous</a>{items.map(item=>typeof item==='number'?<a  class={cn('item',item===bounds.page&&'active')} href={hrefForPage(item)} aria-current={item===bounds.page?'page':undefined} aria-label={`Page ${item}`}>{item}</a>:<span  class="disabled item" aria-hidden="true">…</span>)}<a class={cn('item',bounds.page===bounds.total&&'disabled')} href={bounds.page===bounds.total?undefined:hrefForPage(bounds.page+1)} aria-disabled={bounds.page===bounds.total||undefined} tabindex={bounds.page===bounds.total?-1:undefined}>Next</a></>}</nav>

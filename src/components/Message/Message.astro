@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { messageVariants, type MessageVariantOptions } from './message.variants';
+import '../../styles/semantic.css';
+import './message.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof MessageVariantOptions>, Omit<MessageVariantOptions, 'className'> {  }
+const { variant = 'default', compact, floating, attached, class: className, ...attrs } = Astro.props;
+const classes = messageVariants({ variant, compact, floating, attached, className: className ?? undefined });
+---
+<div {...attrs} class={classes} >{Astro.slots.has('header') && <div class="header"><slot name="header" /></div>}<slot /></div>

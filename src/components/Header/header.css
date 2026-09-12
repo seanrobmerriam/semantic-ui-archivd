@@ -1,0 +1,10 @@
+@import "semantic-ui-css/components/header.css";
+
+/* Base */
+.ui.header {
+  font-family: var(--asu-font-family);
+}
+
+.ui.header .sub.header {
+  display: block;
+}

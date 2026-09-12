@@ -1,25 +1,21 @@
-import { cn } from '@/lib/cn';
+import { cn } from "@/lib/cn";
 
-export type CardVariant =
-  | 'default'
-  | 'raised'
-  | 'outline'
-  | 'flat';
+export type CardVariant = "default" | "raised" | "outline" | "flat";
 
 export type CardColor =
-  | 'red'
-  | 'orange'
-  | 'yellow'
-  | 'olive'
-  | 'green'
-  | 'teal'
-  | 'blue'
-  | 'violet'
-  | 'purple'
-  | 'pink'
-  | 'brown'
-  | 'grey'
-  | 'black';
+  | "red"
+  | "orange"
+  | "yellow"
+  | "olive"
+  | "green"
+  | "teal"
+  | "blue"
+  | "violet"
+  | "purple"
+  | "pink"
+  | "brown"
+  | "grey"
+  | "black";
 
 export interface CardVariantOptions {
   variant?: CardVariant;
@@ -33,14 +29,14 @@ export interface CardVariantOptions {
 }
 
 const variantClasses: Record<CardVariant, string> = {
-  default: '',
-  raised: 'raised',
-  outline: 'asu-card--outline',
-  flat: 'asu-card--flat',
+  default: "",
+  raised: "raised",
+  outline: "asu-card--outline",
+  flat: "asu-card--flat",
 };
 
 export function cardVariants({
-  variant = 'default',
+  variant = "default",
   color,
 
   fluid = false,
@@ -50,16 +46,16 @@ export function cardVariants({
   className,
 }: CardVariantOptions = {}): string {
   return cn(
-    'ui',
-    'card',
+    "ui",
+    "card",
 
     variantClasses[variant],
 
     color,
 
-    fluid && 'fluid',
-    centered && 'centered',
-    linked && 'link',
+    fluid && "fluid",
+    centered && "centered",
+    linked && "link",
 
     className,
   );

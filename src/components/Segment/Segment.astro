@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { segmentVariants, type SegmentVariantOptions } from './segment.variants';
+import '../../styles/semantic.css';
+import './segment.css';
+
+interface Props extends Omit<HTMLAttributes<'section'>, keyof SegmentVariantOptions>, Omit<SegmentVariantOptions, 'className'> {  }
+const { variant = 'default', basic, padded, compact, inverted, loading, color, class: className, ...attrs } = Astro.props;
+const classes = segmentVariants({ variant, basic, padded, compact, inverted, loading, color, className: className ?? undefined });
+---
+<section {...attrs} class={classes} aria-busy={loading || undefined}><slot /></section>

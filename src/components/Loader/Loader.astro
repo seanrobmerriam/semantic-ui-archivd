@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { loaderVariants, type LoaderVariantOptions } from './loader.variants';
+import '../../styles/semantic.css';
+import './loader.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof LoaderVariantOptions>, Omit<LoaderVariantOptions, 'className'> { label?: string; }
+const { size, active = true, inline = true, centered, inverted, label = 'Loading', class: className, ...attrs } = Astro.props;
+const classes = loaderVariants({ size, active, inline, centered, inverted, className: className ?? undefined });
+---
+<div {...attrs} class={classes} role={active ? "status" : undefined} hidden={!active}>{label}</div>

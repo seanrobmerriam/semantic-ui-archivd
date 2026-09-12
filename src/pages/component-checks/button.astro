@@ -1,0 +1,34 @@
+---
+import Button from '../../components/Button/Button.astro';
+import ReactButton from '../../components/Button/Button.tsx';
+import ButtonInteractions from './_ButtonInteractions';
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Button checks</title></head><body>
+<section aria-label="Astro">
+<h1>Astro Button</h1>
+<Button id="astro-primary" data-example="primary">Primary</Button>
+<Button href="/blocked" disabled>Blocked</Button>
+<Button href="/blocked" loading>Saving</Button>
+<Button tabindex="3">Enabled</Button>
+<Button href="/local" tabindex="2">Local</Button>
+<Button href="https://example.com">External</Button>
+<Button href="https://example.com" target="_self" rel="author">Override</Button>
+<Button href="/file" download="report.txt" hreflang="en">Download</Button>
+<form action="/component-checks/button"><Button>Default action</Button><Button type="submit" name="intent" value="save">Submit</Button></form>
+<Button href="/blocked" disabled data-testid="event-blocked" onclick="this.nextElementSibling.textContent = '1'">Disabled callback</Button><output aria-label="Clicks">0</output>
+{(['primary','secondary','outline','ghost','link','destructive'] as const).map(variant => <Button variant={variant}>{variant}</Button>)}
+</section>
+<section aria-label="React">
+<h1>React Button</h1>
+<ReactButton id="react-primary" data-example="primary">Primary</ReactButton>
+<ReactButton href="/blocked" disabled>Blocked</ReactButton>
+<ReactButton href="/blocked" loading>Saving</ReactButton>
+<ReactButton tabIndex={3}>Enabled</ReactButton>
+<ReactButton href="/local" tabIndex={2}>Local</ReactButton>
+<ReactButton href="https://example.com">External</ReactButton>
+<ReactButton href="https://example.com" target="_self" rel="author">Override</ReactButton>
+<ReactButton href="/file" download="report.txt" hrefLang="en">Download</ReactButton>
+<form action="/component-checks/button"><ReactButton>Default action</ReactButton><ReactButton type="submit" name="intent" value="save">Submit</ReactButton></form>
+<ButtonInteractions client:load />
+{(['primary','secondary','outline','ghost','link','destructive'] as const).map(variant => <ReactButton variant={variant}>{variant}</ReactButton>)}
+</section></body></html>

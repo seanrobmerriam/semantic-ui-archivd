@@ -1,0 +1,6 @@
+@import "semantic-ui-css/components/message.css";
+
+/* Base */
+.ui.message {
+  font-family: var(--asu-font-family);
+}

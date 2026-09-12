@@ -1,0 +1,6 @@
+@import "semantic-ui-css/components/table.css";
+
+/* Base */
+.ui.table {
+  font-family: var(--asu-font-family);
+}

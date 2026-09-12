@@ -1,0 +1,11 @@
+---
+import { cn } from '@/lib/cn';
+import type { HTMLAttributes } from 'astro/types';
+import { textareaVariants, type TextareaVariantOptions } from './textarea.variants';
+import '../../styles/semantic.css';
+import './textarea.css';
+interface Props extends Omit<HTMLAttributes<'textarea'>,'value'>, Omit<TextareaVariantOptions,'className'> { value?: string; defaultValue?: string; wrapperClass?: string; }
+const {error,wrapperClass,rows=3,value,defaultValue,...attrs} = Astro.props;
+
+---
+<div class={cn("ui form asu-textarea",wrapperClass)}><div class={textareaVariants({error})}><textarea {...attrs} rows={rows} aria-invalid={attrs["aria-invalid"] ?? (error ? "true" : undefined)}>{value ?? defaultValue}</textarea></div></div>

@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { tableVariants, type TableVariantOptions } from './table.variants';
+import '../../styles/semantic.css';
+import './table.css';
+interface Props extends Omit<HTMLAttributes<'table'>,'color'>, Omit<TableVariantOptions,'className'> {}
+const {celled,striped,compact,selectable,inverted,stackable,color,class:className,...attrs} = Astro.props;
+
+---
+<table {...attrs} class={tableVariants({celled,striped,compact,selectable,inverted,stackable,color,className:className ?? undefined})}>{Astro.slots.has("caption") && <caption><slot name="caption" /></caption>}{Astro.slots.has("head") && <thead><slot name="head" /></thead>}<slot />{Astro.slots.has("foot") && <tfoot><slot name="foot" /></tfoot>}</table>

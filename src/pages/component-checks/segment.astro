@@ -1,0 +1,26 @@
+---
+import Segment from '../../components/Segment/Segment.astro';
+import ReactExamples from '../../components/Segment/Segment.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Segment checks</title></head>
+  <body>
+    <main>
+      <h1>Segment</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Segment data-example="default" class="asu-check-example" variant="raised">Summary</Segment>
+        <Segment variant="stacked">Stacked</Segment>
+        <Segment variant="piled">Piled</Segment>
+        <Segment basic padded compact>Basic compact padded</Segment>
+        <Segment inverted>Inverted</Segment>
+        <Segment loading aria-label="Loading summary">Pending summary</Segment>
+        <Segment color="teal">Colored</Segment>
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

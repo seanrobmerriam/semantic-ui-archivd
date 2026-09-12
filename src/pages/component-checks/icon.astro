@@ -1,0 +1,23 @@
+---
+import Icon from '../../components/Icon/Icon.astro';
+import ReactExamples from '../../components/Icon/Icon.examples';
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Icon checks</title></head>
+  <body>
+    <main>
+      <h1>Icon</h1>
+      <section aria-label="Astro"><h2>Astro</h2>
+        <Icon data-example="default" class="asu-check-example" name="search" decorative={false} label="Search" />
+        <Icon name="check" />
+        <Icon name="spinner" loading size="lg" decorative={false} label="Working" />
+        <Icon name="close" disabled size="sm" />
+      </section>
+      <section aria-label="React"><h2>React</h2><ReactExamples /></section>
+    </main>
+  </body>
+</html>
+<style>
+  main { padding: var(--asu-space-4); }
+  section { margin-block: var(--asu-space-8); }
+</style>

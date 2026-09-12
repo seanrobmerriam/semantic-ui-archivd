@@ -1,0 +1,6 @@
+@import "../Message/message.css";
+
+/* Base */
+.ui.message {
+  font-family: var(--asu-font-family);
+}

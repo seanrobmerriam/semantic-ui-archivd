@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { selectVariants } from './select.variants';
+import '../../styles/semantic.css';
+import './select.css';
+import type { SelectOption } from './select.variants';
+interface Props extends Omit<HTMLAttributes<'select'>,'value'> { options: SelectOption[]; placeholder?: string; value?: string | string[]; defaultValue?: string | string[]; wrapperClass?: string; }
+const {options,placeholder,value,defaultValue,wrapperClass,required,multiple,...attrs} = Astro.props;
+const initial = value ?? defaultValue;
+---
+<div class={selectVariants({className:wrapperClass})}><div class="field"><select {...attrs} required={required} multiple={multiple}>{placeholder !== undefined && <option value="" disabled={required} selected={!multiple && (initial === undefined || initial === "")}>{placeholder}</option>}{options.map(option => <option value={option.value} disabled={option.disabled} selected={Array.isArray(initial) ? initial.includes(option.value) : initial === option.value}>{option.label}</option>)}</select></div></div>

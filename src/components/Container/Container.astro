@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { containerVariants, type ContainerVariantOptions } from './container.variants';
+import '../../styles/semantic.css';
+import './container.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof ContainerVariantOptions>, Omit<ContainerVariantOptions, 'className'> {  }
+const { fluid, text, textAlign, class: className, ...attrs } = Astro.props;
+const classes = containerVariants({ fluid, text, textAlign, className: className ?? undefined });
+---
+<div {...attrs} class={classes} ><slot /></div>

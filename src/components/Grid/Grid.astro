@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { gridVariants, type GridVariantOptions } from './grid.variants';
+import '../../styles/semantic.css';
+import './grid.css';
+
+interface Props extends Omit<HTMLAttributes<'div'>, keyof GridVariantOptions>, Omit<GridVariantOptions, 'className'> {  }
+const { columns, stackable, doubling, divided, relaxed, centered, class: className, ...attrs } = Astro.props;
+const classes = gridVariants({ columns, stackable, doubling, divided, relaxed, centered, className: className ?? undefined });
+---
+<div {...attrs} class={classes} ><slot /></div>

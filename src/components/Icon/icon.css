@@ -1,0 +1,8 @@
+@import "semantic-ui-css/components/icon.css";
+
+/* Reduced motion: retain the visible indicator without rotation. */
+@media (prefers-reduced-motion: reduce) {
+  i.icon.loading {
+    animation: none;
+  }
+}

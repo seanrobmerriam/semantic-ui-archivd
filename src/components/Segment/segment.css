@@ -1,0 +1,13 @@
+@import "semantic-ui-css/components/segment.css";
+
+/* Base */
+.ui.segment {
+  font-family: var(--asu-font-family);
+}
+
+/* Reduced motion: retain the visible indicator without rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .ui.loading.segment:after {
+    animation: none;
+  }
+}

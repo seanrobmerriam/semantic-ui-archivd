@@ -1,0 +1,8 @@
+---
+import Textarea from '../../components/Textarea/Textarea.astro';
+import Checks from '../../components/Textarea/TextareaChecks';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Textarea checks</title></head><body><main>
+<h1>Textarea</h1><section aria-label="Astro"><h2>Astro</h2><form><label for="a-notes">Notes</label><Textarea id="a-notes" name="notes" rows={4} value={"First line\n<script>escaped</script>"} required /><Textarea aria-label="Disabled" disabled /><button type="reset">Reset</button></form></section>
+<section aria-label="React"><h2>React</h2><Checks client:load /></section>
+</main></body></html>

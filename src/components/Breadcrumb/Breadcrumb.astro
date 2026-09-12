@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import { isExternalUrl } from '@/lib/utils';
+import { breadcrumbVariants, validateBreadcrumb, type BreadcrumbItem } from './breadcrumb.variants';
+import '../../styles/semantic.css';
+import './breadcrumb.css';
+interface Props extends HTMLAttributes<'nav'> { items: BreadcrumbItem[]; label?: string; divider?: string; }
+const {items,label='Breadcrumb',divider='/',class:className,...attrs}=Astro.props;
+validateBreadcrumb(items);
+---
+<nav aria-label={label} {...attrs} class={breadcrumbVariants({className:className??undefined})}>{items.map((item,i)=><Fragment>{i>0&&<span class="divider" aria-hidden="true">{divider}</span>}{item.href?<a class={cn('section',item.current&&'active')} href={item.href} aria-current={item.current?'page':undefined} target={item.target??(isExternalUrl(item.href)?'_blank':undefined)} rel={item.rel??(isExternalUrl(item.href)?'noopener noreferrer':undefined)}>{item.label}</a>:<span class={cn('section',item.current&&'active')} aria-current={item.current?'page':undefined}>{item.label}</span>}</Fragment>)}</nav>
