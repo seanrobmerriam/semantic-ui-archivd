@@ -1,0 +1,195 @@
+@import "semantic-ui-css/components/button.css";
+
+/*
+ * Astro Semantic UI
+ * Button customizations
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Primary                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.ui.primary.button {
+  background-color: var(--asu-color-primary);
+  color: var(--asu-color-on-primary);
+}
+
+.ui.primary.button:hover,
+.ui.primary.button:focus {
+  background-color: var(--asu-color-primary-hover);
+  color: var(--asu-color-on-primary);
+}
+
+.ui.primary.button:active {
+  background-color: var(--asu-color-primary-active);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Secondary                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.ui.secondary.button {
+  background-color: var(--asu-color-secondary);
+  color: var(--asu-color-on-secondary);
+}
+
+.ui.secondary.button:hover,
+.ui.secondary.button:focus {
+  background-color: var(--asu-color-secondary-hover);
+  color: var(--asu-color-on-secondary);
+}
+
+.ui.secondary.button:active {
+  background-color: var(--asu-color-secondary-active);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Destructive                                                                */
+/* -------------------------------------------------------------------------- */
+
+.ui.negative.button {
+  background-color: var(--asu-color-destructive);
+  color: var(--asu-color-on-destructive);
+}
+
+.ui.negative.button:hover,
+.ui.negative.button:focus {
+  background-color: var(--asu-color-destructive-hover);
+  color: var(--asu-color-on-destructive);
+}
+
+.ui.negative.button:active {
+  background-color: var(--asu-color-destructive-active);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Outline                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.ui.basic.button.asu-button--outline {
+  background: transparent !important;
+  color: var(--asu-color-text) !important;
+
+  box-shadow:
+    0 0 0 1px var(--asu-color-border) inset !important;
+}
+
+.ui.basic.button.asu-button--outline:hover,
+.ui.basic.button.asu-button--outline:focus {
+  background: var(--asu-color-surface-hover) !important;
+  color: var(--asu-color-text) !important;
+
+  box-shadow:
+    0 0 0 1px var(--asu-color-border-strong) inset !important;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Ghost                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.button.asu-button--ghost {
+  background: transparent;
+  color: var(--asu-color-text);
+  box-shadow: none;
+}
+
+.ui.button.asu-button--ghost:hover,
+.ui.button.asu-button--ghost:focus {
+  background: var(--asu-color-surface-hover);
+  color: var(--asu-color-text);
+}
+
+.ui.button.asu-button--ghost:active {
+  background: var(--asu-color-surface-active);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Link                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ui.button.asu-button--link {
+  min-height: auto;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  color: var(--asu-color-link);
+
+  border: 0;
+  box-shadow: none;
+
+  font-weight: inherit;
+
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+
+.ui.button.asu-button--link:hover,
+.ui.button.asu-button--link:focus {
+  background: transparent;
+  color: var(--asu-color-link-hover);
+
+  box-shadow: none;
+}
+
+.ui.button.asu-button--link:active {
+  background: transparent;
+  color: var(--asu-color-link-active);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Focus                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.button:focus-visible {
+  outline:
+    var(--asu-focus-ring-width)
+    solid
+    var(--asu-focus-ring-color);
+
+  outline-offset: var(--asu-focus-ring-offset);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Disabled                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.ui.button.disabled,
+.ui.button:disabled,
+a.ui.button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Icon buttons                                                               */
+/* -------------------------------------------------------------------------- */
+
+.ui.icon.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Motion                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.ui.button {
+  transition:
+    background-color var(--asu-transition-fast),
+    color var(--asu-transition-fast),
+    border-color var(--asu-transition-fast),
+    box-shadow var(--asu-transition-fast),
+    opacity var(--asu-transition-fast);
+}

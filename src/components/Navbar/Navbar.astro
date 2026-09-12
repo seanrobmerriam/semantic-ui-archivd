@@ -1,0 +1,93 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import {
+  navbarVariants,
+  type NavbarColor,
+  type NavbarPosition,
+  type NavbarSize,
+  type NavbarVariant,
+} from './navbar.variants';
+
+import '../../styles/semantic.css';
+import './navbar.css';
+
+interface Props extends HTMLAttributes<'nav'> {
+  variant?: NavbarVariant;
+  size?: NavbarSize;
+  color?: NavbarColor;
+  position?: NavbarPosition;
+
+  inverted?: boolean;
+  borderless?: boolean;
+  compact?: boolean;
+  fluid?: boolean;
+  stackable?: boolean;
+}
+
+const {
+  variant = 'default',
+  size = 'md',
+  color,
+  position = 'static',
+
+  inverted = false,
+  borderless = false,
+  compact = false,
+  fluid = false,
+  stackable = false,
+
+  class: className,
+
+  ...attrs
+} = Astro.props;
+
+const classes = navbarVariants({
+  variant,
+  size,
+  color,
+  position,
+  inverted,
+  borderless,
+  compact,
+  fluid,
+  stackable,
+  className,
+});
+
+const hasBrand = Astro.slots.has('brand');
+const hasStart = Astro.slots.has('start');
+const hasEnd = Astro.slots.has('end');
+---
+
+<nav
+  {...attrs}
+  class={classes}
+  aria-label={attrs['aria-label'] ?? 'Primary navigation'}
+>
+  {
+    hasBrand && (
+      <div class="asu-navbar__brand item">
+        <slot name="brand" />
+      </div>
+    )
+  }
+
+  {
+    hasStart && (
+      <div class="asu-navbar__start">
+        <slot name="start" />
+      </div>
+    )
+  }
+
+  <slot />
+
+  {
+    hasEnd && (
+      <div class="right menu">
+        <slot name="end" />
+      </div>
+    )
+  }
+</nav>

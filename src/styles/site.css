@@ -1,0 +1,53 @@
+@import "semantic-ui-css/components/site.css";
+
+html {
+  font-family: var(--asu-font-family);
+  line-height: var(--asu-line-height-normal);
+
+  background: var(--asu-color-background);
+  color: var(--asu-color-text);
+}
+
+body {
+  margin: 0;
+
+  font-family: var(--asu-font-family);
+  font-size: var(--asu-font-size-md);
+  line-height: var(--asu-line-height-normal);
+
+  background: var(--asu-color-background);
+  color: var(--asu-color-text);
+}
+
+a {
+  color: var(--asu-color-link);
+}
+
+a:hover {
+  color: var(--asu-color-link-hover);
+}
+
+a:active {
+  color: var(--asu-color-link-active);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--asu-font-family-mono);
+}
+
+::selection {
+  background: var(--asu-color-primary);
+  color: var(--asu-color-on-primary);
+}
+
+:focus-visible {
+  outline:
+    var(--asu-focus-ring-width)
+    solid
+    var(--asu-focus-ring-color);
+
+  outline-offset: var(--asu-focus-ring-offset);
+}

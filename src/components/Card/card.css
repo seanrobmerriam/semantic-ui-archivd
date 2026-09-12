@@ -1,0 +1,250 @@
+@import "semantic-ui-css/components/card.css";
+
+/*
+ * Astro Semantic UI
+ * Card
+ */
+
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ui.card {
+  font-family: var(--asu-font-family);
+
+  background: var(--asu-color-surface);
+  color: var(--asu-color-text);
+
+  border-radius: var(--asu-radius-md);
+
+  box-shadow:
+    0 0 0 1px var(--asu-color-border),
+    var(--asu-shadow-sm);
+
+  transition:
+    background-color var(--asu-transition-fast),
+    border-color var(--asu-transition-fast),
+    box-shadow var(--asu-transition-fast),
+    transform var(--asu-transition-fast);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Image                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.card > .image {
+  background: var(--asu-color-surface-hover);
+}
+
+.ui.card > .image > img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Content                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.ui.card > .content {
+  border-top-color: var(--asu-color-border);
+
+  color: var(--asu-color-text);
+}
+
+.ui.card > .content:first-child {
+  border-top: 0;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Header                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.ui.card > .content > .header:not(.ui) {
+  font-family: var(--asu-font-family);
+
+  color: var(--asu-color-text);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Meta                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ui.card .meta {
+  color: var(--asu-color-text-muted);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Description                                                                */
+/* -------------------------------------------------------------------------- */
+
+.ui.card > .content > .description {
+  color: var(--asu-color-text);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Extra content                                                              */
+/* -------------------------------------------------------------------------- */
+
+.ui.card > .extra {
+  border-top-color: var(--asu-color-border) !important;
+
+  color: var(--asu-color-text-muted);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Links                                                                      */
+/* -------------------------------------------------------------------------- */
+
+a.ui.card {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.ui.card:visited {
+  color: inherit;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Raised                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.ui.raised.card {
+  box-shadow:
+    0 0 0 1px var(--asu-color-border),
+    var(--asu-shadow-md);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Outline                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.ui.card.asu-card--outline {
+  border: 1px solid var(--asu-color-border);
+
+  box-shadow: none;
+}
+
+.ui.card.asu-card--outline > .content {
+  border-top-color: var(--asu-color-border);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Flat                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ui.card.asu-card--flat {
+  border: 0;
+
+  box-shadow: none;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Linked                                                                     */
+/* -------------------------------------------------------------------------- */
+
+a.ui.card,
+.ui.link.card {
+  cursor: pointer;
+}
+
+a.ui.card:hover,
+.ui.link.card:hover {
+  background: var(--asu-color-surface);
+
+  box-shadow:
+    0 0 0 1px var(--asu-color-border-strong),
+    var(--asu-shadow-md);
+
+  transform: translateY(-2px);
+}
+
+
+/* Raised link */
+
+a.ui.raised.card:hover,
+.ui.link.raised.card:hover {
+  box-shadow:
+    0 0 0 1px var(--asu-color-border-strong),
+    var(--asu-shadow-lg);
+
+  transform: translateY(-2px);
+}
+
+
+/* Outline link */
+
+a.ui.card.asu-card--outline:hover,
+.ui.link.card.asu-card--outline:hover {
+  background: var(--asu-color-surface-hover);
+
+  border-color: var(--asu-color-border-strong);
+
+  box-shadow: none;
+
+  transform: translateY(-2px);
+}
+
+
+/* Flat link */
+
+a.ui.card.asu-card--flat:hover,
+.ui.link.card.asu-card--flat:hover {
+  background: var(--asu-color-surface-hover);
+
+  box-shadow: none;
+
+  transform: translateY(-2px);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Focus                                                                      */
+/* -------------------------------------------------------------------------- */
+
+a.ui.card:focus-visible {
+  outline:
+    var(--asu-focus-ring-width)
+    solid
+    var(--asu-focus-ring-color);
+
+  outline-offset: var(--asu-focus-ring-offset);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Fluid                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.fluid.card {
+  width: 100%;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Reduced motion                                                             */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui.card {
+    transition: none;
+  }
+
+  a.ui.card:hover,
+  .ui.link.card:hover {
+    transform: none;
+  }
+}

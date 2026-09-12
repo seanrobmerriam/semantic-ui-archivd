@@ -1,0 +1,187 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { isExternalUrl } from '@/lib/utils';
+
+import {
+  cardVariants,
+  type CardColor,
+  type CardVariant,
+} from './card.variants';
+
+import '../../styles/semantic.css';
+import './card.css';
+
+type CardElement = 'div' | 'article';
+
+type Props = Omit<HTMLAttributes<'div'>, 'color'> & {
+  /**
+   * HTML element used for a non-link card.
+   *
+   * If `href` is provided, the card automatically
+   * renders as an <a>.
+   */
+  as?: CardElement;
+
+  /**
+   * Visual treatment.
+   */
+  variant?: CardVariant;
+
+  /**
+   * Semantic UI color accent.
+   */
+  color?: CardColor;
+
+  /**
+   * Expand the card to the full available width.
+   */
+  fluid?: boolean;
+
+  /**
+   * Horizontally center the card.
+   */
+  centered?: boolean;
+
+  /**
+   * Turn the entire card into a link.
+   */
+  href?: string;
+
+  /**
+   * Link target when `href` is provided.
+   */
+  target?: string;
+
+  /**
+   * Link relationship when `href` is provided.
+   */
+  rel?: string;
+};
+
+const {
+  as = 'article',
+
+  variant = 'default',
+  color,
+
+  fluid = false,
+  centered = false,
+
+  href,
+  target,
+  rel,
+
+  class: className,
+
+  ...attrs
+} = Astro.props;
+
+const isLink = Boolean(href);
+
+const isExternal = href
+  ? isExternalUrl(href)
+  : false;
+
+const linkTarget =
+  target ??
+  (isExternal ? '_blank' : undefined);
+
+const linkRel =
+  rel ??
+  (isExternal ? 'noopener noreferrer' : undefined);
+
+const Element = isLink
+  ? 'a'
+  : as;
+
+const classes = cardVariants({
+  variant,
+  color,
+  fluid,
+  centered,
+  linked: isLink,
+  className,
+});
+
+const hasImage = Astro.slots.has('image');
+const hasHeader = Astro.slots.has('header');
+const hasMeta = Astro.slots.has('meta');
+const hasDescription = Astro.slots.has('default');
+const hasExtra = Astro.slots.has('extra');
+
+const hasContent =
+  hasHeader ||
+  hasMeta ||
+  hasDescription;
+---
+
+<Element
+  {...attrs}
+
+  class={classes}
+
+  href={
+    isLink
+      ? href
+      : undefined
+  }
+
+  target={
+    isLink
+      ? linkTarget
+      : undefined
+  }
+
+  rel={
+    isLink
+      ? linkRel
+      : undefined
+  }
+>
+  {
+    hasImage && (
+      <div class="image">
+        <slot name="image" />
+      </div>
+    )
+  }
+
+  {
+    hasContent && (
+      <div class="content">
+        {
+          hasHeader && (
+            <div class="header">
+              <slot name="header" />
+            </div>
+          )
+        }
+
+        {
+          hasMeta && (
+            <div class="meta">
+              <slot name="meta" />
+            </div>
+          )
+        }
+
+        {
+          hasDescription && (
+            <div class="description">
+              <slot />
+            </div>
+          )
+        }
+      </div>
+    )
+  }
+
+  {
+    hasExtra && (
+      <div class="extra content">
+        <slot name="extra" />
+      </div>
+    )
+  }
+</Element>

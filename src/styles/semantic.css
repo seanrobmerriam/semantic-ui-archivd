@@ -1,0 +1,25 @@
+/*
+ * Astro Semantic UI
+ *
+ * Global Semantic UI foundations.
+ *
+ * Component CSS is intentionally NOT imported here.
+ *
+ * For example:
+ *
+ *   button.css
+ *     -> semantic-ui-css/components/button.css
+ *
+ *   card.css
+ *     -> semantic-ui-css/components/card.css
+ *
+ *   input.css
+ *     -> semantic-ui-css/components/input.css
+ *
+ * This keeps component CSS independently importable.
+ */
+
+@import "./variables.css";
+@import "./reset.css";
+@import "./site.css";
+@import "./utilities.css";

@@ -1,0 +1,255 @@
+@import "semantic-ui-css/components/menu.css";
+
+/*
+ * Astro Semantic UI
+ * Navbar
+ */
+
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar {
+  width: 100%;
+
+  margin: 0;
+
+  font-family: var(--asu-font-family);
+
+  background: var(--asu-color-surface);
+  color: var(--asu-color-text);
+
+  border-color: var(--asu-color-border);
+
+  border-radius: var(--asu-radius-md);
+
+  box-shadow: var(--asu-shadow-sm);
+
+  transition:
+    background-color var(--asu-transition-fast),
+    border-color var(--asu-transition-fast),
+    box-shadow var(--asu-transition-fast);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Items                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar .item {
+  color: var(--asu-color-text);
+
+  transition:
+    background-color var(--asu-transition-fast),
+    color var(--asu-transition-fast);
+}
+
+.ui.menu.asu-navbar .item::before {
+  background: var(--asu-color-border);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Hover                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar .item:hover {
+  background: var(--asu-color-surface-hover);
+  color: var(--asu-color-text);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Active                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar .active.item {
+  background: var(--asu-color-surface-active);
+  color: var(--asu-color-text);
+
+  font-weight: 600;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Links                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar a.item {
+  text-decoration: none;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Brand                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar .asu-navbar__brand {
+  font-weight: 700;
+}
+
+.ui.menu.asu-navbar .asu-navbar__brand > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Start group                                                                */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar .asu-navbar__start {
+  display: contents;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Inverted                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.ui.inverted.menu.asu-navbar {
+  background: var(--asu-color-secondary);
+  color: var(--asu-color-on-secondary);
+
+  border-color: transparent;
+}
+
+.ui.inverted.menu.asu-navbar .item {
+  color: var(--asu-color-on-secondary);
+}
+
+.ui.inverted.menu.asu-navbar .item:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--asu-color-on-secondary);
+}
+
+.ui.inverted.menu.asu-navbar .active.item {
+  background: rgb(255 255 255 / 0.12);
+  color: var(--asu-color-on-secondary);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Secondary                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.ui.secondary.menu.asu-navbar {
+  background: transparent;
+
+  border: 0;
+  box-shadow: none;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Text                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ui.text.menu.asu-navbar {
+  min-height: 0;
+
+  background: transparent;
+
+  border: 0;
+  box-shadow: none;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Pointing                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.ui.pointing.menu.asu-navbar {
+  border-bottom-color: var(--asu-color-border);
+}
+
+.ui.pointing.menu.asu-navbar .active.item::after {
+  background: var(--asu-color-surface);
+
+  border-color:
+    var(--asu-color-border)
+    var(--asu-color-border)
+    transparent
+    transparent;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Tabular                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.ui.tabular.menu.asu-navbar {
+  border-bottom-color: var(--asu-color-border);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Borderless                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.ui.borderless.menu.asu-navbar {
+  border: 0;
+
+  box-shadow: none;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Fixed                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.fixed.menu.asu-navbar {
+  z-index: 1000;
+
+  border-radius: 0;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Focus                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ui.menu.asu-navbar a.item:focus-visible,
+.ui.menu.asu-navbar button.item:focus-visible {
+  outline:
+    var(--asu-focus-ring-width)
+    solid
+    var(--asu-focus-ring-color);
+
+  outline-offset: calc(var(--asu-focus-ring-offset) * -1);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Stackable                                                                  */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .ui.stackable.menu.asu-navbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui.stackable.menu.asu-navbar > .item,
+  .ui.stackable.menu.asu-navbar > .menu,
+  .ui.stackable.menu.asu-navbar > .asu-navbar__start {
+    width: 100%;
+  }
+
+  .ui.stackable.menu.asu-navbar > .right.menu {
+    margin-left: 0 !important;
+  }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Reduced motion                                                             */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui.menu.asu-navbar,
+  .ui.menu.asu-navbar .item {
+    transition: none;
+  }
+}

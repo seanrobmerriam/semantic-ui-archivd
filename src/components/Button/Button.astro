@@ -1,0 +1,123 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { isExternalUrl } from '../lib/utils';
+
+import {
+  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
+} from './button.variants';
+
+import '../../styles/semantic.css';
+import './button.css';
+
+interface Props extends HTMLAttributes<'button'> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+
+  loading?: boolean;
+  fullWidth?: boolean;
+  icon?: boolean;
+
+  href?: string;
+  target?: string;
+  rel?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+
+  loading = false,
+  fullWidth = false,
+  icon = false,
+
+  href,
+  target,
+  rel,
+
+  type,
+  class: className,
+  disabled = false,
+
+  ...attrs
+} = Astro.props;
+
+const isLink = Boolean(href);
+const isDisabled = disabled || loading;
+
+const isExternal = href
+  ? isExternalUrl(href)
+  : false;
+
+const linkTarget =
+  target ??
+  (isExternal ? '_blank' : undefined);
+
+const linkRel =
+  rel ??
+  (isExternal ? 'noopener noreferrer' : undefined);
+
+const Element = isLink
+  ? 'a'
+  : 'button';
+
+const classes = buttonVariants({
+  variant,
+  size,
+  loading,
+  disabled: isDisabled,
+  fullWidth,
+  icon,
+  className,
+});
+---
+
+<Element
+  {...attrs}
+
+  class={classes}
+
+  type={!isLink ? (type ?? 'button') : undefined}
+
+  disabled={!isLink ? isDisabled : undefined}
+
+  href={
+    isLink && !isDisabled
+      ? href
+      : undefined
+  }
+
+  target={
+    isLink && !isDisabled
+      ? linkTarget
+      : undefined
+  }
+
+  rel={
+    isLink && !isDisabled
+      ? linkRel
+      : undefined
+  }
+
+  aria-disabled={
+    isLink && isDisabled
+      ? 'true'
+      : undefined
+  }
+
+  aria-busy={
+    loading
+      ? 'true'
+      : undefined
+  }
+
+  tabindex={
+    isLink && isDisabled
+      ? '-1'
+      : undefined
+  }
+>
+  <slot />
+</Element>
