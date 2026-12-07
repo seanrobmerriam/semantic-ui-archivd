@@ -4,6 +4,8 @@ Audit date: 2026-12-07. Scope: all 30 components in `src/components/`.
 
 **Target project:** accessible components that are mostly unstyled but usable out of the box. Styles are scoped: Astro `<style>`, Vue `<style scoped>`, and CSS Modules where scoping isn't built in (React).
 
+**Build approach:** components will be authored once with [Unframework](https://unframework.dev/docs/getting-started/installation), which compiles a single `.uf.tsx` source to React, Vue, Astro and other targets, with one scoped stylesheet per component. Section 6 covers what that changes in this audit.
+
 This report answers three questions for each component:
 
 1. What is worth carrying over?
@@ -235,13 +237,13 @@ Unless a finding says "probe-confirmed", it comes from reading the source.
 
 ### 4.1 Layout primitives (rewrite)
 
-Rewrite the layout helpers as a small family of new components. Each one owns all of its styles, so scoping works naturally: Astro `<style>`, Vue `<style scoped>`, React CSS Modules. None of them asks consumers to write inner classes.
+Rewrite the layout helpers as a small family of new components. Each one owns all of its styles, so scoping works naturally. With Unframework (section 6) that is one scoped stylesheet per component for every target. None of them asks consumers to write inner classes. They're static, so they're the best first fit for Unframework's Astro target, which renders on the server only.
 
 Shared design rules:
 
 - **Polymorphic `as`**, defaulting to `div`. Allowed values are limited to sensible elements (`div`, `section`, `article`, `main`, `header`, `footer`, `aside`, `ul`, `ol`). Never default to a landmark or sectioning element.
 - **Spacing props take token steps, not CSS lengths:** `gap={4}` maps to `var(--asu-space-4)`. Steps follow the existing scale (0, 1, 2, 3, 4, 5, 6, 8, 10, 12).
-- **Implementation:** the shared logic maps props to CSS custom properties (`--asu-stack-gap`) and data attributes (`data-align="center"`) in a framework-neutral `.ts` file. The per-framework stylesheet is a few lines that read them. This keeps the Astro, Vue and React stylesheets tiny and identical; a parity test should compare computed styles across frameworks.
+- **Implementation:** the shared logic maps props to CSS custom properties (`--asu-stack-gap`) and data attributes (`data-align="center"`) in the component's `.uf.tsx` source. Its stylesheet is a few lines that read them. Unframework emits the same scoped CSS for every target; a parity test should still compare computed styles across the compiled outputs.
 - **Overrides:** put base rules in `@layer asu`, so any unlayered consumer CSS wins without `!important`.
 - **Style merging:** merge the component's custom properties with the consumer's `style` prop. Handle both string and object `style` in Astro: the current Progress serialiser gets objects wrong.
 - **Lists:** when `as` is `ul` or `ol`, reset markers and padding and add `role="list"`, so Safari/VoiceOver keeps list semantics (the List bug in section 4).
@@ -317,3 +319,46 @@ Tests to write with them: computed-style parity between frameworks, Grid column 
 8. **Layout primitives (new, section 4.1):** Container, Stack, Cluster, Grid and Surface, replacing Container, Grid and Segment. They have no dependencies, so they can also be built first, alongside the foundations, and used by the other components' docs and fixtures.
 
 For each component, the existing Playwright specs are worth porting alongside the code. They encode the behaviour that has already been verified: disabled activation, focus return, keyboard models, native reset and validation.
+
+---
+
+## 6. Building with Unframework
+
+Source: the Unframework docs (installation, introduction, props, styles, styling engines, targets, events, state, slots, bundler plugin, changelog), read on 2026-12-07. Not read yet: the template refs and semantics pages, and the GitHub repository.
+
+### 6.1 What it changes
+
+- **One source per component instead of one per framework.** A `.uf.tsx` file compiles at build time (nothing runs in the browser) to native React, Vue, Svelte, Angular, Solid, Qwik and Astro components. The paired `X.astro` + `X.tsx` files and their parity drift go away; the paired Playwright fixtures become checks on the compiled outputs.
+- **No CSS Modules fallback needed.** A component imports one sibling `.css` file. The compiler scopes it with Vue's algorithm (a `data-uf-<hash>` attribute) and every target loads that same scoped file. `@layer`, `@media`, custom properties, `:deep()`, `:slotted()` and `:global()` are supported. That covers the recommendations in 3.1: layered base styles, and `:slotted()` for consumer-authored markup such as Navbar items.
+- **CSS restrictions:** plain CSS only (no Sass, Less, PostCSS sources or `@apply`), and no bare `:root`, `html` or `body` selectors in component sheets. The `--asu-*` tokens and reset therefore stay in a global stylesheet outside the components.
+- **No callback props.** Unframework rejects function props (diagnostic UF1002: "use an event or a slot"). That settles two findings:
+  - Pagination's `hrefForPage` becomes `hrefTemplate` (string) or a scoped slot for each item.
+  - Dialog's `onConfirm` becomes an event: declared once with `defineEmits`, it compiles to an `onConfirm` prop in React and `@confirm` in Vue. Async confirm (section 4) needs a different design, such as a `pending` prop the parent sets.
+- **Slots and events map per target:** `defineSlots` compiles to `children` and named props in React, `<slot>` and `#name` in Vue, and named `<slot>`s in Astro. That matches the region APIs Card, Message, Table and Modal already have.
+- **The variants layer moves into the component.** Variant mapping tables still apply. They now output data attributes and custom properties inside the `.uf.tsx` file instead of class strings in a separate `*.variants.ts`, and `cn()`/`tailwind-merge` drops out entirely.
+
+### 6.2 The Astro target is static-only
+
+This is the main constraint. The docs say Astro components "render on the server only": state is a constant of its initial value, event listeners are dropped, refs, watchers and lifecycle hooks never run, "nothing hydrates", and the Astro target has no client-side script. The docs don't say whether a component compiled to React or Vue can be used as an Astro island with `client:*`.
+
+Sorting the audited components by how much they need the client:
+
+| Fit on the Astro target | Components |
+| --- | --- |
+| **Fully static, good fit** | Container, Stack, Cluster, Grid, Surface, Heading, Divider, Tag (Label/Badge), Message, Statistic, Table, List, Breadcrumb, Card, Progress, Loader, Icon (SVG), Pagination (link mode), Form, Field, Input, Textarea, Select, Checkbox, RadioGroup |
+| **Static with native behaviour** | Accordion: `<details name>` gives single and multiple modes with no script (3.5). Button: disabled and loading states are attributes; the click suppression in the current code only matters for consumer handlers, which Astro drops anyway. |
+| **Needs a client-side behaviour layer** | Modal, Dialog, Tabs, Navbar mobile disclosure, Pagination button mode |
+
+For the last group, keep the approach this repository already uses in Astro: small custom elements (`asu-modal`, `asu-tabs`, `asu-confirmation`) that enhance server-rendered markup. Ship them as a separate framework-free script that the Astro output includes, and keep the React and Vue outputs on the compiler's own state and events. The custom elements are already isolated and tested, so they're worth porting as they are.
+
+### 6.3 Risks to settle before committing
+
+- **Maturity.** The docs say Unframework "is in early development". The changelog shows 0.2.0 as the first npm release on 15 November 2026 and 0.5.0 on 21 November 2026, so it's about three weeks old. Pin an exact version and expect breaking changes.
+- **License.** No license text appears on the docs pages or the changelog (the footer says only "Copyright © 2026"). Check the GitHub repository (`uxfront-com/unframework`) before depending on it.
+- **Packages.** Install `@uxfront/unframework` and `@unframework.dev/unplugin`. The docs warn that the unscoped `unframework` package on npm belongs to another project.
+- **Toolchain.** The docs list Node 24, TypeScript 7 and Vite 8 as the tested setup. This repository pinned TypeScript 6 because `astro check` needed it, so check that Astro's type checker works alongside `tsconfig.uf.json`.
+- **Attribute passthrough and accessibility.** `class`, `style` and `ref` are reserved prop names, and the pages read don't say how arbitrary native attributes (`aria-*`, `data-*`, `name`, `required` and so on) pass through to the root element. Every component in this audit relies on that passthrough, so it's the first thing to verify.
+- **Cascade order.** The docs warn that Angular and Qwik load stylesheets in a different order (UF4002). That doesn't matter for React, Vue or Astro, but it's another reason to keep base styles in `@layer`.
+
+**Suggested spike:** before migrating anything else, build `Stack` (static, layout) and `Checkbox` (native control, attribute passthrough, label association) with Unframework. Compile them to Astro, React and Vue, then run the existing fixture checks against all three outputs. That answers the passthrough, toolchain and island questions in a day.
+
