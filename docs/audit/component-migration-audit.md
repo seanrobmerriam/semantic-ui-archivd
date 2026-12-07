@@ -32,6 +32,7 @@ Legend:
 - **Port + fix**: port after fixing the listed bugs.
 - **Redesign**: the API or structure has to change.
 - **Drop / merge**: don't carry it over as its own component.
+- **Rewrite**: keep the component name and purpose, but write it from scratch; nothing in the current code is worth porting.
 
 | Component | Verdict | Logic worth keeping | Blocking issues for the new project |
 | --- | --- | --- | --- |
@@ -55,9 +56,9 @@ Legend:
 | Pagination | Port + fix | `paginationItems` / `paginationBounds` (bounded, well tested) | English-only labels; links only (no `onPageChange` mode); function prop can't cross an Astro→React island boundary |
 | Loader | Port + fix | `role="status"` with visible text | Live region is inserted together with its content, so it isn't announced; children ignored |
 | Divider | Port | `<hr>` vs labelled separator | `hidden` prop shadows the native `hidden` attribute |
-| Segment | Drop / merge | none | Always renders `<section>` (no `as`); it's a styled box, not a component |
-| Container | Drop | none | Layout utility; replace with one CSS rule or a layout primitive |
-| Grid | Drop / redesign | none | Depends on consumer-authored `.column` classes, which scoped styles can't target |
+| Segment | Rewrite as `Surface` | none | Always renders `<section>` (no `as`); a styled box with no behaviour. See 4.1 |
+| Container | Rewrite | none | One CSS rule today; rewrite as a token-driven primitive. See 4.1 |
+| Grid | Rewrite | none | Depends on consumer-authored `.column` classes, which scoped styles can't target. Rewrite on native CSS grid. See 4.1 |
 | Header | Port, rename | `level` separate from `size`, subheader | Rename to Heading |
 | Icon | Redesign | decorative vs labelled contract (throws if unlabelled) | Icon font: 81 KB CSS + font files; free-form `name` string |
 | List | Port + fix | `ol`/`ul` switch | `list-style: none` without `role="list"` removes list semantics in Safari/VoiceOver |
@@ -225,9 +226,44 @@ Unless a finding says "probe-confirmed", it comes from reading the source.
 - The prop name `hidden` (Semantic's invisible spacer) shadows the global HTML `hidden` attribute, so consumers can't pass native `hidden`. Rename to `spacer` or `invisible`.
 
 ### Segment, Container, Grid
-- Layout-only; no behaviour to port.
-- Segment always renders `<section>`. Without an accessible name a section isn't a landmark, but authors may assume it is. Add `as`, defaulting to `div`.
-- Grid depends on consumer-written `.column` / `.row` classes and Semantic's word-number classes (`"twelve column"`). Replace with a small CSS-grid primitive or drop it. Container is a single `max-width` rule.
+- Layout-only; no behaviour, keyboard handling or ARIA logic to port, and only the shared fixture test covers them.
+- Segment always renders `<section>`. Without an accessible name a section isn't a landmark, but authors may assume it is.
+- Grid depends on consumer-written `.column` / `.row` classes and Semantic's word-number classes (`"twelve column"`), which scoped styles and CSS Modules can't reach.
+- Container is a single `max-width` rule.
+- Stripped of Semantic's visuals, each is a `<div>` with one or two declarations, while still shipping all of Semantic's `grid.css` / `segment.css` / `container.css`.
+- **Verdict:** rewrite all of them as new layout primitives (4.1), not ports.
+
+### 4.1 Layout primitives (rewrite)
+
+Rewrite the layout helpers as a small family of new components. Each one owns all of its styles, so scoping works naturally: Astro `<style>`, Vue `<style scoped>`, React CSS Modules. None of them asks consumers to write inner classes.
+
+Shared design rules:
+
+- **Polymorphic `as`**, defaulting to `div`. Allowed values are limited to sensible elements (`div`, `section`, `article`, `main`, `header`, `footer`, `aside`, `ul`, `ol`). Never default to a landmark or sectioning element.
+- **Spacing props take token steps, not CSS lengths:** `gap={4}` maps to `var(--asu-space-4)`. Steps follow the existing scale (0, 1, 2, 3, 4, 5, 6, 8, 10, 12).
+- **Implementation:** the shared logic maps props to CSS custom properties (`--asu-stack-gap`) and data attributes (`data-align="center"`) in a framework-neutral `.ts` file. The per-framework stylesheet is a few lines that read them. This keeps the Astro, Vue and React stylesheets tiny and identical; a parity test should compare computed styles across frameworks.
+- **Overrides:** put base rules in `@layer asu`, so any unlayered consumer CSS wins without `!important`.
+- **Style merging:** merge the component's custom properties with the consumer's `style` prop. Handle both string and object `style` in Astro: the current Progress serialiser gets objects wrong.
+- **Lists:** when `as` is `ul` or `ol`, reset markers and padding and add `role="list"`, so Safari/VoiceOver keeps list semantics (the List bug in section 4).
+
+| Primitive | Replaces | Props (defaults) | Core CSS |
+| --- | --- | --- | --- |
+| `Container` | Container (`ui container`, `text`, `fluid`) | `size`: `prose` \| `sm` \| `md` \| `lg` \| `full` (`lg`); `padding` (4); `as` | `width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad)`. `prose` replaces Semantic's `text` container (~65ch). Drop `textAlign`; it's a CSS concern. |
+| `Stack` | ad-hoc vertical spacing, `.asu-stack` utility | `gap` (4); `align`: `start` \| `center` \| `end` \| `stretch` (`stretch`); `as` | `display: flex; flex-direction: column; gap; align-items` |
+| `Cluster` | inline groups (button rows, tags), `.asu-cluster` utility | `gap` (3); `align`: `start` \| `center` \| `end` \| `baseline` (`center`); `justify`: `start` \| `center` \| `end` \| `between` (`start`); `wrap` (`true`); `as` | `display: flex; flex-wrap; gap; align-items; justify-content` |
+| `Grid` | Grid (`ui grid`, `N column`, `stackable`, `doubling`) | `columns` (max columns, 1–12); `minItemWidth` (CSS length); `gap` (4); `as` | Native CSS grid. With `columns`: `repeat(auto-fill, minmax(min(100%, max(var(--min, 0px), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols))), 1fr))`, so it never exceeds `columns` and wraps when tracks would be narrower than `minItemWidth`. That one formula replaces `stackable` and `doubling` and doesn't need breakpoints. With only `minItemWidth`: `repeat(auto-fill, minmax(min(100%, var(--min)), 1fr))`. Children need no classes; spans are left to consumer CSS. |
+| `Surface` | Segment (`ui segment`, `raised`, `basic`, `padded`, `compact`) | `variant`: `outline` \| `raised` \| `plain` (`outline`); `padding` (4); `as` | `background: var(--asu-color-surface); border: 1px solid var(--asu-color-border); border-radius: var(--asu-radius-md); padding`. `raised` adds `--asu-shadow-md`. |
+
+Dropped on purpose:
+
+- **Segment `loading`:** pair `Surface` with `Loader` and `aria-busy` on the region that's updating.
+- **Segment `stacked` / `piled`:** pure decoration.
+- **Colour props:** use tokens or consumer CSS.
+- **Grid `divided` / `relaxed` / `centered`:** `gap` and consumer CSS cover these.
+
+Overlap to resolve: `src/styles/utilities.css` already has `.asu-stack`, `.asu-cluster` and `.asu-container`. Keep either the utilities or the components as the documented API. Components are the better fit for scoped styling. If the utilities stay, have them read the same tokens so the two can't drift.
+
+Tests to write with them: computed-style parity between frameworks, Grid column counts at 1280px and 375px, a consumer class overriding the layered base, and `role="list"` when rendered as `ul`/`ol`.
 
 ### Header
 - **Keep:** visual `size` is independent of `level` (default `h2`), and the subheader is a `span` so the heading content stays valid.
@@ -278,6 +314,6 @@ Unless a finding says "probe-confirmed", it comes from reading the source.
 5. **Disclosure:** Accordion (`details name`, rich content), Tabs (compound API, wrapper label fix).
 6. **Navigation:** Breadcrumb (`ol`), Pagination (i18n, button mode), Navbar (items, `aria-current`, required label, mobile disclosure).
 7. **Display:** Message (merged Alert, live prop), Tag (merged Label/Badge), Heading, Table (scroll region), Progress, Loader, Divider, List, Statistic, Card (block-link pattern), Icon (SVG).
-8. **Drop or replace with layout utilities:** Container, Grid, Segment.
+8. **Layout primitives (new, section 4.1):** Container, Stack, Cluster, Grid and Surface, replacing Container, Grid and Segment. They have no dependencies, so they can also be built first, alongside the foundations, and used by the other components' docs and fixtures.
 
 For each component, the existing Playwright specs are worth porting alongside the code. They encode the behaviour that has already been verified: disabled activation, focus return, keyboard models, native reset and validation.
