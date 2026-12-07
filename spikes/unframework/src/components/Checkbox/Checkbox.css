@@ -1,0 +1,85 @@
+@layer asu {
+  .checkbox {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--asu-space-2);
+    align-items: center;
+    font-family: var(--asu-font-family);
+    color: var(--asu-color-text);
+  }
+
+  /* The native control stays the real, focusable input; only its look is tuned. */
+  .control {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--asu-color-primary);
+  }
+
+  .control:focus-visible {
+    outline: var(--asu-focus-ring-width) solid var(--asu-focus-ring-color);
+    outline-offset: var(--asu-focus-ring-offset);
+  }
+
+  .control:disabled,
+  .control:disabled + .label {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .label {
+    cursor: pointer;
+  }
+
+  .description,
+  .error {
+    grid-column: 2;
+    margin: var(--asu-space-1) 0 0;
+    font-size: var(--asu-font-size-sm);
+  }
+
+  .description {
+    color: var(--asu-color-text-muted);
+  }
+
+  .error {
+    color: var(--asu-color-destructive);
+  }
+
+  .checkbox[data-variant="switch"] .control {
+    appearance: none;
+    position: relative;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: var(--asu-radius-full);
+    background: var(--asu-color-border-strong);
+    transition: background-color var(--asu-transition-fast);
+  }
+
+  .checkbox[data-variant="switch"] .control::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--asu-color-surface);
+    transition: transform var(--asu-transition-fast);
+  }
+
+  .checkbox[data-variant="switch"] .control:checked {
+    background: var(--asu-color-primary);
+  }
+
+  .checkbox[data-variant="switch"] .control:checked::after {
+    transform: translateX(1rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .checkbox[data-variant="switch"] .control,
+    .checkbox[data-variant="switch"] .control::after {
+      transition: none;
+    }
+  }
+}

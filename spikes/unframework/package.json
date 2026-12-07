@@ -1,0 +1,30 @@
+{
+  "name": "unframework-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "uf:check": "unframework check",
+    "uf:build": "unframework build",
+    "typecheck:uf": "tsc --noEmit -p tsconfig.uf.json",
+    "build": "unframework build && astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "test": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@astrojs/vue": "7.1.6",
+    "@unframework.dev/unplugin": "0.4.4",
+    "@uxfront/unframework": "0.7.2",
+    "astro": "7.4.13",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

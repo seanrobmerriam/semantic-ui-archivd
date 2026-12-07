@@ -1,0 +1,146 @@
+:root {
+  /* ------------------------------------------------------------------------ */
+  /* Typography                                                               */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  --asu-font-family-mono:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+
+  --asu-font-size-xs: 0.75rem;
+  --asu-font-size-sm: 0.875rem;
+  --asu-font-size-md: 1rem;
+  --asu-font-size-lg: 1.125rem;
+  --asu-font-size-xl: 1.25rem;
+
+  --asu-line-height-tight: 1.25;
+  --asu-line-height-normal: 1.5;
+  --asu-line-height-relaxed: 1.625;
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Colors                                                                   */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-color-background: #ffffff;
+  --asu-color-surface: #ffffff;
+  --asu-color-surface-hover: #f5f5f5;
+  --asu-color-surface-active: #ebebeb;
+
+  --asu-color-text: #1b1c1d;
+  --asu-color-text-muted: #767676;
+
+  --asu-color-border: #d4d4d5;
+  --asu-color-border-strong: #bcbdbd;
+
+
+  /* Primary */
+
+  --asu-color-primary: #2185d0;
+  --asu-color-primary-hover: #1678c2;
+  --asu-color-primary-active: #0d71bb;
+  --asu-color-on-primary: #ffffff;
+
+
+  /* Secondary */
+
+  --asu-color-secondary: #1b1c1d;
+  --asu-color-secondary-hover: #27292a;
+  --asu-color-secondary-active: #343637;
+  --asu-color-on-secondary: #ffffff;
+
+
+  /* Destructive */
+
+  --asu-color-destructive: #db2828;
+  --asu-color-destructive-hover: #d01919;
+  --asu-color-destructive-active: #b21e1e;
+  --asu-color-on-destructive: #ffffff;
+
+
+  /* Links */
+
+  --asu-color-link: #2185d0;
+  --asu-color-link-hover: #1678c2;
+  --asu-color-link-active: #0d71bb;
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Focus                                                                    */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-focus-ring-color: #2185d0;
+  --asu-focus-ring-width: 2px;
+  --asu-focus-ring-offset: 2px;
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Radius                                                                   */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-radius-sm: 0.25rem;
+  --asu-radius-md: 0.375rem;
+  --asu-radius-lg: 0.5rem;
+  --asu-radius-full: 9999px;
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Spacing                                                                  */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-space-1: 0.25rem;
+  --asu-space-2: 0.5rem;
+  --asu-space-3: 0.75rem;
+  --asu-space-4: 1rem;
+  --asu-space-5: 1.25rem;
+  --asu-space-6: 1.5rem;
+  --asu-space-8: 2rem;
+  --asu-space-10: 2.5rem;
+  --asu-space-12: 3rem;
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Shadows                                                                  */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-shadow-sm:
+    0 1px 2px rgb(0 0 0 / 0.05);
+
+  --asu-shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  --asu-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Motion                                                                   */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-transition-fast: 120ms ease;
+  --asu-transition-normal: 200ms ease;
+  --asu-transition-slow: 300ms ease;
+
+
+  /* ------------------------------------------------------------------------ */
+  /* Layout                                                                   */
+  /* ------------------------------------------------------------------------ */
+
+  --asu-container-width: 1200px;
+  --asu-modal-width: 42rem;
+  --asu-color-backdrop: rgb(0 0 0 / .5);
+}
