@@ -241,20 +241,20 @@ Rewrite the layout helpers as a small family of new components. Each one owns al
 
 Shared design rules:
 
-- **Polymorphic `as`**, defaulting to `div`. Allowed values are limited to sensible elements (`div`, `section`, `article`, `main`, `header`, `footer`, `aside`, `ul`, `ol`). Never default to a landmark or sectioning element.
+- **Polymorphic element prop**, defaulting to `div`. Name it `element`, not `as`: Unframework reserves `as` (UF2003, see 6.4). Allowed values are limited to sensible elements (`div`, `section`, `article`, `main`, `header`, `footer`, `aside`, `ul`, `ol`). Never default to a landmark or sectioning element.
 - **Spacing props take token steps, not CSS lengths:** `gap={4}` maps to `var(--asu-space-4)`. Steps follow the existing scale (0, 1, 2, 3, 4, 5, 6, 8, 10, 12).
 - **Implementation:** the shared logic maps props to CSS custom properties (`--asu-stack-gap`) and data attributes (`data-align="center"`) in the component's `.uf.tsx` source. Its stylesheet is a few lines that read them. Unframework emits the same scoped CSS for every target; a parity test should still compare computed styles across the compiled outputs.
 - **Overrides:** put base rules in `@layer asu`, so any unlayered consumer CSS wins without `!important`.
 - **Style merging:** merge the component's custom properties with the consumer's `style` prop. Handle both string and object `style` in Astro: the current Progress serialiser gets objects wrong.
-- **Lists:** when `as` is `ul` or `ol`, reset markers and padding and add `role="list"`, so Safari/VoiceOver keeps list semantics (the List bug in section 4).
+- **Lists:** when `element` is `ul` or `ol`, reset markers and padding and add `role="list"`, so Safari/VoiceOver keeps list semantics (the List bug in section 4).
 
 | Primitive | Replaces | Props (defaults) | Core CSS |
 | --- | --- | --- | --- |
-| `Container` | Container (`ui container`, `text`, `fluid`) | `size`: `prose` \| `sm` \| `md` \| `lg` \| `full` (`lg`); `padding` (4); `as` | `width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad)`. `prose` replaces Semantic's `text` container (~65ch). Drop `textAlign`; it's a CSS concern. |
-| `Stack` | ad-hoc vertical spacing, `.asu-stack` utility | `gap` (4); `align`: `start` \| `center` \| `end` \| `stretch` (`stretch`); `as` | `display: flex; flex-direction: column; gap; align-items` |
-| `Cluster` | inline groups (button rows, tags), `.asu-cluster` utility | `gap` (3); `align`: `start` \| `center` \| `end` \| `baseline` (`center`); `justify`: `start` \| `center` \| `end` \| `between` (`start`); `wrap` (`true`); `as` | `display: flex; flex-wrap; gap; align-items; justify-content` |
-| `Grid` | Grid (`ui grid`, `N column`, `stackable`, `doubling`) | `columns` (max columns, 1–12); `minItemWidth` (CSS length); `gap` (4); `as` | Native CSS grid. With `columns`: `repeat(auto-fill, minmax(min(100%, max(var(--min, 0px), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols))), 1fr))`, so it never exceeds `columns` and wraps when tracks would be narrower than `minItemWidth`. That one formula replaces `stackable` and `doubling` and doesn't need breakpoints. With only `minItemWidth`: `repeat(auto-fill, minmax(min(100%, var(--min)), 1fr))`. Children need no classes; spans are left to consumer CSS. |
-| `Surface` | Segment (`ui segment`, `raised`, `basic`, `padded`, `compact`) | `variant`: `outline` \| `raised` \| `plain` (`outline`); `padding` (4); `as` | `background: var(--asu-color-surface); border: 1px solid var(--asu-color-border); border-radius: var(--asu-radius-md); padding`. `raised` adds `--asu-shadow-md`. |
+| `Container` | Container (`ui container`, `text`, `fluid`) | `size`: `prose` \| `sm` \| `md` \| `lg` \| `full` (`lg`); `padding` (4); `element` | `width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad)`. `prose` replaces Semantic's `text` container (~65ch). Drop `textAlign`; it's a CSS concern. |
+| `Stack` | ad-hoc vertical spacing, `.asu-stack` utility | `gap` (4); `align`: `start` \| `center` \| `end` \| `stretch` (`stretch`); `element` | `display: flex; flex-direction: column; gap; align-items` |
+| `Cluster` | inline groups (button rows, tags), `.asu-cluster` utility | `gap` (3); `align`: `start` \| `center` \| `end` \| `baseline` (`center`); `justify`: `start` \| `center` \| `end` \| `between` (`start`); `wrap` (`true`); `element` | `display: flex; flex-wrap; gap; align-items; justify-content` |
+| `Grid` | Grid (`ui grid`, `N column`, `stackable`, `doubling`) | `columns` (max columns, 1–12); `minItemWidth` (CSS length); `gap` (4); `element` | Native CSS grid. With `columns`: `repeat(auto-fill, minmax(min(100%, max(var(--min, 0px), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols))), 1fr))`, so it never exceeds `columns` and wraps when tracks would be narrower than `minItemWidth`. That one formula replaces `stackable` and `doubling` and doesn't need breakpoints. With only `minItemWidth`: `repeat(auto-fill, minmax(min(100%, var(--min)), 1fr))`. Children need no classes; spans are left to consumer CSS. |
+| `Surface` | Segment (`ui segment`, `raised`, `basic`, `padded`, `compact`) | `variant`: `outline` \| `raised` \| `plain` (`outline`); `padding` (4); `element` | `background: var(--asu-color-surface); border: 1px solid var(--asu-color-border); border-radius: var(--asu-radius-md); padding`. `raised` adds `--asu-shadow-md`. |
 
 Dropped on purpose:
 
@@ -353,12 +353,35 @@ For the last group, keep the approach this repository already uses in Astro: sma
 
 ### 6.3 Risks to settle before committing
 
-- **Maturity.** The docs say Unframework "is in early development". The changelog shows 0.2.0 as the first npm release on 15 November 2026 and 0.5.0 on 21 November 2026, so it's about three weeks old. Pin an exact version and expect breaking changes.
-- **License.** No license text appears on the docs pages or the changelog (the footer says only "Copyright © 2026"). Check the GitHub repository (`uxfront-com/unframework`) before depending on it.
+- **Maturity.** The docs say Unframework "is in early development". The changelog shows 0.2.0 as the first npm release on 15 November 2026, and npm had 0.7.2 by 7 December 2026, so it's about three weeks old and moving fast. Pin an exact version and expect breaking changes.
+- **License.** *Resolved by the spike:* MIT, per the npm metadata of `@uxfront/unframework` and `@unframework.dev/unplugin`.
 - **Packages.** Install `@uxfront/unframework` and `@unframework.dev/unplugin`. The docs warn that the unscoped `unframework` package on npm belongs to another project.
-- **Toolchain.** The docs list Node 24, TypeScript 7 and Vite 8 as the tested setup. This repository pinned TypeScript 6 because `astro check` needed it, so check that Astro's type checker works alongside `tsconfig.uf.json`.
-- **Attribute passthrough and accessibility.** `class`, `style` and `ref` are reserved prop names, and the pages read don't say how arbitrary native attributes (`aria-*`, `data-*`, `name`, `required` and so on) pass through to the root element. Every component in this audit relies on that passthrough, so it's the first thing to verify.
+- **Toolchain.** *Answered by the spike:* `astro check` still refuses TypeScript 7, but TypeScript 6 type-checks `.uf.tsx` sources and the compiler doesn't need `tsc`, so this repository can stay on 6. `@unframework.dev/unplugin` pins exact peers (Astro 7.4.13, Vite 8.3.8), so the main app would move from Astro 7.3.2 to 7.4.x.
+- **Attribute passthrough.** *Answered by the spike:* undeclared attributes fall through to the root element only. There's no `useAttrs` for forwarding them to an inner element, which matters for every field component (6.4).
 - **Cascade order.** The docs warn that Angular and Qwik load stylesheets in a different order (UF4002). That doesn't matter for React, Vue or Astro, but it's another reason to keep base styles in `@layer`.
 
-**Suggested spike:** before migrating anything else, build `Stack` (static, layout) and `Checkbox` (native control, attribute passthrough, label association) with Unframework. Compile them to Astro, React and Vue, then run the existing fixture checks against all three outputs. That answers the passthrough, toolchain and island questions in a day.
+### 6.4 Spike results: Stack and Checkbox
+
+The spike in [`spikes/unframework/`](../../spikes/unframework/README.md) built `Stack` and `Checkbox` once as `.uf.tsx`, compiled them to Astro, React and Vue, and rendered all three on one page (React and two Vue islands hydrated with `client:load`). 32 Playwright checks pass.
+
+**Confirmed:**
+- **Identical accessibility.** Every target produced a string-identical accessibility tree: labels, descriptions and errors, `aria-invalid`, `role="switch"`, disabled and required states.
+- **Native behaviour.** Label clicks, keyboard toggling, focus rings and `FormData` submission work everywhere.
+- **No-JS Astro output.** The Astro output ships no script and still works natively.
+- **Unique ids across islands.**
+- **Scoping.** One scoped sheet per component serves every target, and `@layer` overrides behave as section 3.1 recommends.
+- **Small output.** Component JS is about 1.6 KB gzipped per island.
+
+**Gaps to design around:**
+1. **Attributes only reach the root.** A wrapper component like Checkbox can't forward a consumer's `aria-describedby`, `autocomplete` or `form` to its `<input>`. Field components need an explicit, shared list of forwarded attributes, or upstream support for `useAttrs`.
+2. **No uncontrolled initial value in React.** A `checked` model in React is always controlled, so `checked` without a handler locks the box, while Astro and Vue let it toggle. Add explicit `defaultChecked` / `defaultValue` props.
+3. **Form reset desync.** A native form reset desyncs a bound model in React and Vue. Handle `reset` in `onMounted`.
+
+**API consequences:**
+- **`as` is a banned prop name** (UF2003), so section 4.1's polymorphic prop becomes `element`.
+- **`checked` must be bound with `v-model`** (UF1002), not set as an attribute.
+- **Prefer models over separate `change` events.** A component `change` event shadows React's `onChange`.
+- **Pick one consumption mode per Astro app.** The Astro integration and CLI-built output conflict there (the integration claims `*.uf.tsx.css` ids), so ship the library with `unframework build --package`.
+
+**Verdict:** adopt it for static and native-control components, with the three gaps handled in the shared field design. Next spike: `--package` output consumed from a separate app, plus one interactive component (Tabs) whose Astro behaviour comes from a custom element.
 

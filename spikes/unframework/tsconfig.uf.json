@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "jsx": "preserve",
+    "jsxImportSource": "@uxfront/unframework"
+  },
+  "include": [
+    "**/*.uf.tsx",
+    "**/*.uf.ts"
+  ],
+  "exclude": [
+    "dist",
+    "generated"
+  ]
+}

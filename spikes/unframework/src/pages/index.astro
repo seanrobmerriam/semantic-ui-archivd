@@ -1,0 +1,68 @@
+---
+import Checkbox from "../../generated/astro/Checkbox/Checkbox.astro";
+import Stack from "../../generated/astro/Stack/Stack.astro";
+import ReactExamples from "../examples/ReactExamples";
+import VueExamples from "../examples/VueExamples.vue";
+import "../styles/tokens.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Unframework spike: Stack and Checkbox</title>
+    <style is:global>
+      body { margin: 0; padding: 1rem; font-family: var(--asu-font-family); }
+      main { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+      /* Unlayered consumer CSS must beat the components' @layer asu base styles. */
+      .consumer-gap { gap: 3px; }
+    </style>
+  </head>
+  <body>
+    <h1>Unframework spike</h1>
+    <main>
+      <section aria-label="Astro" data-framework="astro">
+        <h2>Astro (compiled)</h2>
+        <Stack gap={4} data-testid="stack-root">
+          <Stack element="ul" gap={2} data-testid="stack-list">
+            <li>One</li>
+            <li>Two</li>
+            <li>Three</li>
+          </Stack>
+          <Stack gap={2} class="consumer-gap" data-testid="stack-override">
+            <span>Override A</span>
+            <span>Override B</span>
+          </Stack>
+          <form data-testid="form">
+            <Checkbox label="Accept terms" name="terms" value="yes" required data-testid="cb-basic" />
+            <Checkbox
+              label="Email updates"
+              description="At most one email a week."
+              error="Choose this to continue."
+              data-testid="cb-described"
+            />
+            <Checkbox label="Dark mode" variant="switch" data-testid="cb-switch" />
+            <Checkbox label="Locked option" disabled data-testid="cb-disabled" />
+            <Checkbox label="Starts checked" name="initial" checked data-testid="cb-initial" />
+            <Checkbox label="Uncontrolled start" checked data-testid="cb-uncontrolled" />
+            <Checkbox label="Consumer aria" aria-describedby="consumer-hint" data-testid="cb-passthrough" />
+            <button type="reset">Reset</button>
+          </form>
+        </Stack>
+      </section>
+      <section aria-label="React" data-framework="react">
+        <h2>React (island)</h2>
+        <ReactExamples client:load />
+      </section>
+      <section aria-label="Vue" data-framework="vue">
+        <h2>Vue (island)</h2>
+        <VueExamples client:load />
+      </section>
+      <section aria-label="Second Vue island" data-framework="vue-2">
+        <h2>Vue (second island)</h2>
+        <VueExamples client:load />
+      </section>
+    </main>
+    <p id="consumer-hint">Shared hint text</p>
+  </body>
+</html>

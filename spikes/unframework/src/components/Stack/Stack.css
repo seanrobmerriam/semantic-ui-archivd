@@ -1,0 +1,30 @@
+@layer asu {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--asu-stack-gap, var(--asu-space-4));
+    align-items: var(--asu-stack-align, stretch);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Lists keep their semantics through role="list"; only the markers go. */
+  .stack:is(ul, ol) {
+    list-style: none;
+  }
+
+  .stack[data-gap="0"] { --asu-stack-gap: 0; }
+  .stack[data-gap="1"] { --asu-stack-gap: var(--asu-space-1); }
+  .stack[data-gap="2"] { --asu-stack-gap: var(--asu-space-2); }
+  .stack[data-gap="3"] { --asu-stack-gap: var(--asu-space-3); }
+  .stack[data-gap="4"] { --asu-stack-gap: var(--asu-space-4); }
+  .stack[data-gap="5"] { --asu-stack-gap: var(--asu-space-5); }
+  .stack[data-gap="6"] { --asu-stack-gap: var(--asu-space-6); }
+  .stack[data-gap="8"] { --asu-stack-gap: var(--asu-space-8); }
+  .stack[data-gap="10"] { --asu-stack-gap: var(--asu-space-10); }
+  .stack[data-gap="12"] { --asu-stack-gap: var(--asu-space-12); }
+
+  .stack[data-align="start"] { --asu-stack-align: flex-start; }
+  .stack[data-align="center"] { --asu-stack-align: center; }
+  .stack[data-align="end"] { --asu-stack-align: flex-end; }
+}
