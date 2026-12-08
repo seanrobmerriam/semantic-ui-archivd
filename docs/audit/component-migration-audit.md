@@ -383,5 +383,24 @@ The spike in [`spikes/unframework/`](../../spikes/unframework/README.md) built `
 - **Prefer models over separate `change` events.** A component `change` event shadows React's `onChange`.
 - **Pick one consumption mode per Astro app.** The Astro integration and CLI-built output conflict there (the integration claims `*.uf.tsx.css` ids), so ship the library with `unframework build --package`.
 
-**Verdict:** adopt it for static and native-control components, with the three gaps handled in the shared field design. Next spike: `--package` output consumed from a separate app, plus one interactive component (Tabs) whose Astro behaviour comes from a custom element.
+**Verdict:** adopt it for static and native-control components, with the three gaps handled in the shared field design. Next spike: `--package` output consumed from a separate app, plus one interactive component (Tabs) whose Astro behaviour comes from a custom element (done, section 6.5).
+
+### 6.5 Spike results: Tabs with a custom element
+
+The same spike added `Tabs` as `.uf.tsx`, with a `value` model, `defaultValue`, a `panel` slot and the APG keyboard model. Its static Astro output is wrapped in a hand-written `<asu-tabs>` element (about 0.9 KB gzipped). 28 more Playwright checks pass. See the [spike README](../../spikes/unframework/README.md#tabs-astro-behaviour-from-a-custom-element).
+
+**Confirmed:**
+- **Identical accessibility and behaviour.** Astro with the element, React and Vue give string-identical accessibility trees, and pass the same click, keyboard, focus, model and slot tests.
+- **No-JS fallback.** Without JavaScript every panel stays readable.
+- **`defaultValue` beside a model** gives an uncontrolled start in every target, including React. That confirms the fix for gap 2 in section 6.4.
+- **State lives in ARIA and `data-state`.** The scoped CSS styles it, so the element never needs the scope hash.
+- **The pure logic is shared.** `tabs-logic.ts` is copied beside each output and imported by the element, so the keyboard model exists once.
+
+**Costs:**
+- **The event wiring is written twice**, once in the source for React and Vue and once in the element for Astro.
+- **The element depends on a markup contract the compiler doesn't check.** Cross-target tests are what catch a break.
+- **`hidden` can't be bound** (UF1002), so panels are hidden with CSS on `data-state`.
+- **Astro's `value` is only the initial selection.** After that, use the element's `value` property and its `asu-tabs-change` event.
+
+**Verdict:** use this pattern for interactive components that need behaviour in Astro, and use a native platform feature instead wherever one exists (`<dialog>`, `popover`, `<details name>`). Make three things rules: state in ARIA and `data-*` attributes, pure logic in a shared module, and one test suite run against every target.
 
