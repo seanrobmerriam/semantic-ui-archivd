@@ -1,0 +1,93 @@
+---
+import { type TabItem, resolveTab } from "./tabs-logic";
+import type { HTMLAttributes } from "astro/types";
+import "./Tabs.uf.tsx.css";
+
+export interface TabsProps {
+  items: TabItem[];
+  /** Accessible name of the tablist. */
+  label: string;
+  /** Initial tab when `value` isn't bound (uncontrolled). */
+  defaultValue?: string;
+  /** Overrides the generated id prefix for tabs and panels. */
+  idPrefix?: string;
+}
+
+interface Props
+  extends
+    TabsProps,
+    Omit<
+      HTMLAttributes<"div">,
+      "items" | "label" | "defaultValue" | "idPrefix" | "value" | "panel"
+    > {
+  value?: string | undefined;
+  panel?: (props: { item: TabItem }) => unknown;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  items,
+  label,
+  defaultValue,
+  idPrefix,
+  value,
+  panel,
+  class: className,
+  style,
+  "data-enhanced": dataEnhanced,
+  ...attrs
+} = Astro.props;
+
+function uniqueId(): string {
+  const locals = Astro.locals as { ufIdCount?: number };
+  locals.ufIdCount = (locals.ufIdCount ?? 0) + 1;
+  return `uf-id-${locals.ufIdCount}`;
+}
+
+const enhanced = false as boolean;
+const generatedId = uniqueId();
+const base = idPrefix ?? generatedId;
+const selected = resolveTab(items, value ?? defaultValue);
+---
+
+<div
+  class:list={["tabs", className]}
+  data-enhanced={"data-enhanced" in Astro.props ? dataEnhanced : enhanced ? "true" : undefined}
+  style={style}
+  data-uf-d1e9859e=""
+  {...attrs}
+>
+  <div class="list" role="tablist" aria-label={label} data-uf-d1e9859e="">
+    {items.map((item) => (
+      <button
+        type="button"
+        class="tab"
+        role="tab"
+        id={`${base}-tab-${item.id}`}
+        aria-controls={`${base}-panel-${item.id}`}
+        aria-selected={item.id === selected ? "true" : "false"}
+        tabindex={item.id === selected ? 0 : -1}
+        disabled={item.disabled}
+        data-value={item.id}
+        data-uf-d1e9859e=""
+      >{item.label}</button>
+    ))}
+  </div>
+  {items.map((item) => (
+    <div
+      class="panel"
+      role="tabpanel"
+      id={`${base}-panel-${item.id}`}
+      aria-labelledby={`${base}-tab-${item.id}`}
+      tabindex="0"
+      data-state={item.id === selected ? "active" : "inactive"}
+      data-value={item.id}
+      data-uf-d1e9859e=""
+    >
+      {panel ? panel({ item }) : (
+        <>{item.content}</>
+      )}
+    </div>
+  ))}
+</div>

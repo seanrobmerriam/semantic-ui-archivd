@@ -1,0 +1,49 @@
+@layer asu {
+  .tabs[data-uf-d1e9859e] {
+    display: grid;
+    gap: var(--asu-space-2, 0.5rem);
+  }
+
+  .list[data-uf-d1e9859e] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--asu-space-1, 0.25rem);
+    border-block-end: 1px solid var(--asu-color-border, #d4d4d5);
+  }
+
+  .tab[data-uf-d1e9859e] {
+    font: inherit;
+    color: var(--asu-color-text-muted, #555);
+    background: none;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    padding: var(--asu-space-2, 0.5rem) var(--asu-space-3, 0.75rem);
+    cursor: pointer;
+  }
+
+  /* State lives in ARIA, so a framework and the <asu-tabs> element style the same way. */
+  .tab[aria-selected="true"][data-uf-d1e9859e] {
+    color: var(--asu-color-text, #222);
+    border-block-end-color: var(--asu-color-primary, #2185d0);
+  }
+
+  .tab[data-uf-d1e9859e]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .tab[data-uf-d1e9859e]:focus-visible,
+  .panel[data-uf-d1e9859e]:focus-visible {
+    outline: 2px solid var(--asu-focus-ring-color, #2185d0);
+    outline-offset: 2px;
+  }
+
+  .panel[data-uf-d1e9859e] {
+    padding: var(--asu-space-3, 0.75rem);
+  }
+}
+
+/* Outside the layer on purpose: consumer display rules must not reveal inactive panels. */
+.tabs[data-enhanced] > .panel[data-state="inactive"][data-uf-d1e9859e] {
+  display: none;
+}

@@ -1,0 +1,61 @@
+---
+import GeneratedTabs from "../../generated/astro/Tabs/Tabs.astro";
+import Tabs from "../astro/Tabs.astro";
+import ReactTabs from "../examples/ReactTabs";
+import VueTabs from "../examples/VueTabs.vue";
+import { items } from "../examples/tabs-items";
+import "../styles/tokens.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Unframework spike: Tabs</title>
+    <style is:global>
+      body { margin: 0; padding: 1rem; font-family: var(--asu-font-family); }
+      main { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem; }
+      section { display: grid; gap: 1.5rem; align-content: start; }
+      /* A consumer display rule must not reveal inactive panels once enhanced. */
+      .consumer-display .panel { display: block; }
+    </style>
+  </head>
+  <body>
+    <h1>Unframework spike: Tabs</h1>
+    <main>
+      <section aria-label="Astro" data-framework="astro">
+        <h2>Astro (compiled + &lt;asu-tabs&gt;)</h2>
+        <Tabs label="Account" items={items} data-testid="tabs-basic" class="consumer-display" />
+        <Tabs label="Starts on Security" items={items} defaultValue="security" data-testid="tabs-default" />
+        <Tabs label="Controlled" items={items} value="settings" data-testid="tabs-controlled" />
+        <output data-testid="tabs-controlled-value">settings</output>
+        <Tabs
+          label="Rich panels"
+          items={items}
+          panel={({ item }) => <strong>Rich {item.label}</strong>}
+          data-testid="tabs-slot"
+        />
+      </section>
+      <section aria-label="React" data-framework="react">
+        <h2>React (island)</h2>
+        <ReactTabs client:load />
+      </section>
+      <section aria-label="Vue" data-framework="vue">
+        <h2>Vue (island)</h2>
+        <VueTabs client:load />
+      </section>
+      <section aria-label="Astro without element" data-framework="astro-static">
+        <h2>Astro (compiled only)</h2>
+        <GeneratedTabs label="Account" items={items} data-testid="tabs-basic" />
+      </section>
+    </main>
+    <script>
+      // Mirror the Astro controlled example's change event into its output, as a consumer would.
+      document.querySelector('[data-framework="astro"]')?.addEventListener("asu-tabs-change", (event) => {
+        const { value } = (event as CustomEvent<{ value: string }>).detail;
+        const output = document.querySelector('[data-framework="astro"] [data-testid="tabs-controlled-value"]');
+        if (output && (event.target as Element).querySelector('[data-testid="tabs-controlled"]')) output.textContent = value;
+      });
+    </script>
+  </body>
+</html>

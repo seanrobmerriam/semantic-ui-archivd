@@ -1,0 +1,19 @@
+---
+// Hand-written Astro wrapper: the compiled static Tabs inside the <asu-tabs> element.
+// Everything a consumer passes goes straight to the compiled component.
+import type { ComponentProps } from "astro/types";
+
+import GeneratedTabs from "../../generated/astro/Tabs/Tabs.astro";
+
+type Props = ComponentProps<typeof GeneratedTabs>;
+---
+
+<asu-tabs><GeneratedTabs {...Astro.props} /></asu-tabs>
+
+<style is:global>
+  asu-tabs { display: contents; }
+</style>
+
+<script>
+  import "../elements/asu-tabs";
+</script>
